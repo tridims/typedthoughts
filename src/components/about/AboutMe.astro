@@ -9,29 +9,20 @@ const socialLinks = [
   {
     name: "GitHub",
     href: "https://github.com/tridims",
-    handle: "@tridims",
   },
   {
     name: "LinkedIn",
     href: "https://linkedin.com/in/dimastrim",
-    handle: "@dimastrim",
   },
   {
     name: "Medium",
     href: "https://medium.com/@tridims",
-    handle: "@tridims",
   },
   {
     name: "Credly",
     href: "https://www.credly.com/users/dimas-tri-mustakim/badges/credly",
-    handle: "dimas-tri-mustakim",
   },
 ] as const;
-
-const linkedIn = socialLinks.find((link) => link.name === "LinkedIn");
-
-const otherLinks = socialLinks.filter((link) => link.name !== "LinkedIn");
-const generalHandle = "@tridims"; // Change this to your preferred general handle
 ---
 
 <div class="flex flex-col md:flex-row items-center gap-4 mb-4 top-20">
@@ -57,46 +48,19 @@ const generalHandle = "@tridims"; // Change this to your preferred general handl
 
 <h3 class="font-semibold text-foreground mb-4 md:block hidden">Follow</h3>
 <div
-  class="flex flex-col items-center border border-neutral-700 rounded-2xl p-4 sm:p-8 shadow-lg"
+  class="flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-neutral-700 p-4 sm:gap-5 sm:p-8 shadow-lg"
 >
-  <!-- Top Row: LinkedIn -->
-  {
-    linkedIn && (
-      <a
-        class="mb-6 flex items-center gap-3 text-foreground transition-colors hover:text-popover sm:mb-8 sm:gap-4"
-        href={linkedIn.href}
-        rel="noopener noreferrer"
-        target="_blank"
-      >
-        <SocialIcon
-          class="shrink-0 text-3xl sm:text-4xl"
-          name={linkedIn.name}
-        />
-        <span class="truncate font-medium font-sans text-base tracking-tight sm:text-xl">
-          {linkedIn.handle}
-        </span>
-      </a>
-    )
-  }
-
-  <!-- Middle Row: Other Social Icons -->
-  <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
-    {otherLinks.map(({ name, href }) => (
-      <a
-        aria-label={`Visit my ${name} profile`}
-        class="shrink-0 text-foreground transition-colors hover:text-popover"
-        href={href}
-        rel="noopener noreferrer"
-        target="_blank"
-      >
-        <SocialIcon class="text-2xl sm:text-3xl" name={name} />
-      </a>
-    ))}
-
-    <span class="text-foreground text-sm ml-0 font-medium truncate">
-      {generalHandle}
-    </span>
-  </div>
+  {socialLinks.map(({ name, href }) => (
+    <a
+      aria-label={`Visit my ${name} profile`}
+      class="shrink-0 text-foreground transition-colors hover:text-popover"
+      href={href}
+      rel="noopener noreferrer"
+      target="_blank"
+    >
+      <SocialIcon class="text-2xl sm:text-3xl" name={name} />
+    </a>
+  ))}
 </div>
 
 <a
