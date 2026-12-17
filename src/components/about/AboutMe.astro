@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import { Rss } from "@lucide/astro";
-import { FaAward, FaGithub, FaLinkedin, FaMedium } from "react-icons/fa";
+import SocialIcon from "@/components/icons/SocialIcon.astro";
 
 import socialImage from "../../assets/cat.jpeg";
 
@@ -9,28 +9,24 @@ const socialLinks = [
   {
     name: "GitHub",
     href: "https://github.com/tridims",
-    icon: FaGithub,
     handle: "@tridims",
   },
   {
     name: "LinkedIn",
     href: "https://linkedin.com/in/dimastrim",
-    icon: FaLinkedin,
     handle: "@dimastrim",
   },
   {
     name: "Medium",
     href: "https://medium.com/@tridims",
-    icon: FaMedium,
     handle: "@tridims",
   },
   {
     name: "Credly",
     href: "https://www.credly.com/users/dimas-tri-mustakim/badges/credly",
-    icon: FaAward,
     handle: "dimas-tri-mustakim",
   },
-];
+] as const;
 
 const linkedIn = socialLinks.find((link) => link.name === "LinkedIn");
 
@@ -64,38 +60,38 @@ const generalHandle = "@tridims"; // Change this to your preferred general handl
   class="flex flex-col items-center border border-neutral-700 rounded-2xl p-4 sm:p-8 shadow-lg"
 >
   <!-- Top Row: LinkedIn -->
-  {linkedIn &&
-            (() => {
-                const Icon = linkedIn.icon;
-
-                return (
-                    <a
-                        class="mb-6 flex items-center gap-3 text-foreground transition-colors hover:text-popover sm:mb-8 sm:gap-4"
-                        href={linkedIn.href}
-                        rel="noopener noreferrer"
-                        target="_blank"
-                    >
-                        <Icon className="shrink-0 text-3xl sm:text-4xl" />
-                        <span class="truncate font-medium font-sans text-base tracking-tight sm:text-xl">
-                            {linkedIn.handle}
-                        </span>
-                    </a>
-                );
-            })}
+  {
+    linkedIn && (
+      <a
+        class="mb-6 flex items-center gap-3 text-foreground transition-colors hover:text-popover sm:mb-8 sm:gap-4"
+        href={linkedIn.href}
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        <SocialIcon
+          class="shrink-0 text-3xl sm:text-4xl"
+          name={linkedIn.name}
+        />
+        <span class="truncate font-medium font-sans text-base tracking-tight sm:text-xl">
+          {linkedIn.handle}
+        </span>
+      </a>
+    )
+  }
 
   <!-- Middle Row: Other Social Icons -->
   <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
-    {otherLinks.map(({ name, href, icon: Icon }) => (
-                <a
-                    aria-label={`Visit my ${name} profile`}
-                    class="shrink-0 text-foreground transition-colors hover:text-popover"
-                    href={href}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                >
-                    <Icon className="text-2xl sm:text-3xl" />
-                </a>
-            ))}
+    {otherLinks.map(({ name, href }) => (
+      <a
+        aria-label={`Visit my ${name} profile`}
+        class="shrink-0 text-foreground transition-colors hover:text-popover"
+        href={href}
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        <SocialIcon class="text-2xl sm:text-3xl" name={name} />
+      </a>
+    ))}
 
     <span class="text-foreground text-sm ml-0 font-medium truncate">
       {generalHandle}

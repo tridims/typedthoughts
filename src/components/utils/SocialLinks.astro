@@ -1,6 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { FaAward, FaGithub, FaLinkedin, FaMedium } from "react-icons/fa";
+import SocialIcon from "@/components/icons/SocialIcon.astro";
 
 interface Props extends HTMLAttributes<"div"> {
   showLabels?: boolean;
@@ -12,49 +12,44 @@ const socialLinks = [
   {
     name: "GitHub",
     url: "https://github.com/tridims",
-    icon: FaGithub,
     color: "hover:text-gray-900 dark:hover:text-gray-100",
   },
   {
     name: "LinkedIn",
     url: "https://linkedin.com/in/dimastrim",
-    icon: FaLinkedin,
     color: "hover:text-blue-600",
   },
   {
     name: "Medium",
     url: "https://medium.com/@tridims",
-    icon: FaMedium,
     color: "hover:text-green-600",
   },
   {
     name: "Credly",
     url: "https://www.credly.com/users/dimas-tri-mustakim/badges/credly",
-    icon: FaAward,
     color: "hover:text-orange-500",
   },
-];
+] as const;
 ---
 
 <div
   class={`flex flex-wrap items-center justify-center gap-x-4 gap-y-2 md:justify-start ${className}`}
   {...props}
 >
-  {socialLinks.map(({ name, url, icon: Icon, color }) => (
-            <a
-                aria-label={`Visit my ${name} profile`}
-                class={`group flex items-center gap-2 text-secondary-foreground transition-colors duration-200 ${color}`}
-                href={url}
-                rel="noopener noreferrer"
-                target="_blank"
-            >
-                {/* @ts-ignore: Astro maps class→className for React components */}
-                <Icon class="text-xl" />
-                {showLabels && (
-                    <span class="font-medium text-sm group-hover:underline">
-                        {name}
-                    </span>
-                )}
-            </a>
-        ))}
+  {socialLinks.map(({ name, url, color }) => (
+    <a
+      aria-label={`Visit my ${name} profile`}
+      class={`group flex items-center gap-2 text-secondary-foreground transition-colors duration-200 ${color}`}
+      href={url}
+      rel="noopener noreferrer"
+      target="_blank"
+    >
+      <SocialIcon class="text-xl" name={name} />
+      {showLabels && (
+        <span class="font-medium text-sm group-hover:underline">
+          {name}
+        </span>
+      )}
+    </a>
+  ))}
 </div>

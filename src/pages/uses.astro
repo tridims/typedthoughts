@@ -5,13 +5,7 @@ import BaseHead from "@/components/header/BaseHead.astro";
 import Header from "@/components/header/Header.astro";
 import ExternalLink from "@/components/utils/ExternalLink.astro";
 import { SITE_TITLE } from "@/consts";
-import {
-  FaCloud,
-  FaCode,
-  FaDesktop,
-  FaServer,
-  FaTerminal,
-} from "react-icons/fa";
+import { Cloud, Code, Monitor, Server, Terminal } from "@lucide/astro";
 
 type UsesItem = {
   name: string;
@@ -22,7 +16,7 @@ type UsesItem = {
 type UsesSection = {
   title: string;
   blurb: string;
-  icon: typeof FaDesktop;
+  icon: typeof Monitor;
   items: UsesItem[];
 };
 
@@ -30,7 +24,7 @@ const sections: UsesSection[] = [
   {
     title: "Hardware",
     blurb: "The machines I type on every day.",
-    icon: FaDesktop,
+    icon: Monitor,
     items: [
       {
         name: "Lenovo IdeaPad Gaming 3",
@@ -57,7 +51,7 @@ const sections: UsesSection[] = [
   {
     title: "Daily Software",
     blurb: "Apps I keep open all day.",
-    icon: FaDesktop,
+    icon: Monitor,
     items: [
       {
         name: "Arch Linux",
@@ -93,7 +87,7 @@ const sections: UsesSection[] = [
   {
     title: "Dev Tools",
     blurb: "Where the actual building happens.",
-    icon: FaCode,
+    icon: Code,
     items: [
       {
         name: "VS Code",
@@ -134,7 +128,7 @@ const sections: UsesSection[] = [
   {
     title: "Homelab",
     blurb: "My personal playground for breaking and learning things.",
-    icon: FaServer,
+    icon: Server,
     items: [
       {
         name: "Servers",
@@ -158,7 +152,7 @@ const sections: UsesSection[] = [
   {
     title: "Cloud & Infra",
     blurb: "The tools I reach for when shipping to production.",
-    icon: FaCloud,
+    icon: Cloud,
     items: [
       {
         name: "Cloud Providers",
@@ -197,7 +191,7 @@ const sections: UsesSection[] = [
           class="bg-orange-300/40 dark:bg-amber-600/40 backdrop-blur-2xl text-center py-3 rounded-lg mb-10 mt-6"
         >
           <div class="font-title font-bold drop-shadow-lg shadow-black">
-            <FaTerminal className="inline mr-2 mb-1" />
+            <Terminal class="inline mr-2 mb-1" size="1em" />
             The gear and tools behind the work
           </div>
         </div>
@@ -220,7 +214,7 @@ const sections: UsesSection[] = [
               <section>
                 <div class="flex items-center gap-3 mb-1">
                   <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-neutral-700 text-popover">
-                    <Icon className="text-lg" />
+                    <Icon class="text-lg" size="1em" />
                   </span>
                   <h2 class="font-title text-2xl font-bold">{title}</h2>
                 </div>

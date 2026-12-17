@@ -5,7 +5,7 @@ import BaseHead from "@/components/header/BaseHead.astro";
 import Header from "@/components/header/Header.astro";
 import ExternalLink from "@/components/utils/ExternalLink.astro";
 import { SITE_TITLE } from "@/consts";
-import { FaBook, FaCode, FaFlask, FaRegClock, FaSeedling } from "react-icons/fa";
+import { Book, Clock, Code, FlaskConical, Sprout } from "@lucide/astro";
 
 type NowItem = {
   text: string;
@@ -14,7 +14,7 @@ type NowItem = {
 type NowSection = {
   title: string;
   blurb: string;
-  icon: typeof FaCode;
+  icon: typeof Code;
   items: NowItem[];
 };
 
@@ -22,7 +22,7 @@ const sections: NowSection[] = [
   {
     title: "Work focus",
     blurb: "Where most of my hours go right now.",
-    icon: FaCode,
+    icon: Code,
     items: [
       {
         text: "Building and maintaining backend services and data pipelines as an IT Developer at CIMB Niaga.",
@@ -35,7 +35,7 @@ const sections: NowSection[] = [
   {
     title: "Building & experimenting",
     blurb: "Side projects and things I'm tinkering with after hours.",
-    icon: FaFlask,
+    icon: FlaskConical,
     items: [
       {
         text: "Iterating on this site — recently added tags, a uses page, reading time, and these Now and TIL sections.",
@@ -51,7 +51,7 @@ const sections: NowSection[] = [
   {
     title: "Learning",
     blurb: "What I'm actively trying to get better at.",
-    icon: FaSeedling,
+    icon: Sprout,
     items: [
       {
         text: "Going deeper on distributed systems and the trade-offs behind them.",
@@ -64,7 +64,7 @@ const sections: NowSection[] = [
   {
     title: "Reading & watching",
     blurb: "Off the keyboard.",
-    icon: FaBook,
+    icon: Book,
     items: [
       {
         text: "A rotating stack of tech books, manga, and the occasional anime or film when I need to switch off.",
@@ -90,7 +90,7 @@ const sections: NowSection[] = [
           class="bg-orange-300/40 dark:bg-amber-600/40 backdrop-blur-2xl text-center py-3 rounded-lg mb-10 mt-6"
         >
           <div class="font-title font-bold drop-shadow-lg shadow-black">
-            <FaRegClock className="inline mr-2 mb-1" />
+            <Clock class="inline mr-2 mb-1" size="1em" />
             What I'm up to these days
           </div>
         </div>
@@ -114,7 +114,7 @@ const sections: NowSection[] = [
               <section>
                 <div class="flex items-center gap-3 mb-1">
                   <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-neutral-700 text-popover">
-                    <Icon className="text-lg" />
+                    <Icon class="text-lg" size="1em" />
                   </span>
                   <h2 class="font-title text-2xl font-bold">{title}</h2>
                 </div>

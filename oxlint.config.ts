@@ -3,16 +3,7 @@ import { defineConfig } from "oxlint";
 // Oxlint parses the script/frontmatter block of .astro and .svelte files only.
 // Template markup is not linted.
 export default defineConfig({
-  plugins: [
-    "eslint",
-    "typescript",
-    "unicorn",
-    "oxc",
-    "import",
-    "promise",
-    "react",
-    "jsx-a11y",
-  ],
+  plugins: ["eslint", "typescript", "unicorn", "oxc", "import", "promise"],
 
   categories: {
     correctness: "error",
@@ -38,13 +29,6 @@ export default defineConfig({
   ],
 
   rules: {
-    // Astro and the modern JSX runtime do not need React in scope.
-    "react/react-in-jsx-scope": "off",
-
-    // Hook rules sit in the pedantic category, but they catch real bugs.
-    "react/rules-of-hooks": "error",
-    "react/exhaustive-deps": "warn",
-
     // Allow unused function args and vars that start with an underscore.
     "eslint/no-unused-vars": [
       "error",
