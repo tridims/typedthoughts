@@ -6,7 +6,7 @@
   "editor.codeActionsOnSave": {
     "source.fixAll.oxc": "explicit"
   },
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.defaultFormatter": "oxc.oxc-vscode",
   "[astro]": {
     "editor.defaultFormatter": "astro-build.astro-vscode"
   },
@@ -20,9 +20,6 @@
     "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[typescriptreact]": {
-    "editor.defaultFormatter": "oxc.oxc-vscode"
-  },
-  "[svelte]": {
     "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[json]": {
