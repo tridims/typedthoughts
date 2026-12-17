@@ -8,7 +8,7 @@ id = "oxlint"
 name = "oxlint"
 entry = "bunx oxlint"
 language = "system"
-types_or = ["astro", "javascript", "jsx", "svelte", "ts", "tsx"]
+types_or = ["astro", "javascript", "jsx", "ts", "tsx"]
 exclude = '^(astro\.config\.mjs$|\.astro/|dist/|public/|bun\.lock$|.*\.d\.ts$)'
 
 [[repos.hooks]]
@@ -16,15 +16,6 @@ id = "oxfmt"
 name = "oxfmt"
 entry = "bunx oxfmt"
 language = "system"
-types_or = [
-  "css",
-  "javascript",
-  "json",
-  "jsx",
-  "markdown",
-  "svelte",
-  "ts",
-  "tsx",
-]
+types_or = ["css", "javascript", "json", "jsx", "markdown", "ts", "tsx"]
 exclude = '^(astro\.config\.mjs$|\.astro/|dist/|public/|src/content/|bun\.lock$)'
 stage_fixed = true

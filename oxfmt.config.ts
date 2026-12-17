@@ -17,9 +17,6 @@ export default defineConfig({
   sortImports: true,
   sortPackageJson: true,
 
-  // Formats .svelte components through prettier-plugin-svelte.
-  svelte: true,
-
   sortTailwindcss: {
     stylesheet: "src/styles/global.css",
     functions: ["clsx", "cn", "cva", "tw"],
