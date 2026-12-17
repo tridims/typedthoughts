@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { formatIsoDate } from "@/lib/date";
 
 interface Props {
   entry: CollectionEntry<"til">;
@@ -8,8 +9,7 @@ interface Props {
 const { entry } = Astro.props;
 const { title, pubDate, description, tags } = entry.data;
 
-// Format the date like the rest of the site: YYYY-MM-DD
-const formattedDate = new Date(pubDate).toISOString().split("T")[0];
+const formattedDate = formatIsoDate(pubDate);
 ---
 
 <article class="py-4 border-b border-border/60 last:border-b-0">

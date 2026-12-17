@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { marked } from "marked";
+import { formatIsoDate } from "@/lib/date";
 import { formatReadingTime } from "@/lib/readingTime";
 import Tag from "./Tag.astro";
 
@@ -11,8 +12,7 @@ interface Props {
 const { post } = Astro.props;
 const { title, pubDate, shorts, tags } = post.data;
 
-// A helper to format the date like in the example: YYYY-MM-DD
-const formattedDate = new Date(pubDate).toISOString().split("T")[0];
+const formattedDate = formatIsoDate(pubDate);
 const readingTime = formatReadingTime(post.body);
 const htmlShorts = await marked.parse(shorts);
 ---

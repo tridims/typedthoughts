@@ -2,18 +2,13 @@ import { OGImageRoute } from "astro-og-canvas";
 import { getCollection } from "astro:content";
 
 import { SITE_TITLE } from "@/consts";
+import { formatShortDate } from "@/lib/date";
 
 // Build-time Open Graph image generation.
 //
 // Generates one PNG per blog post and TIL entry so links shared on
 // LinkedIn/X get a polished, on-brand preview instead of a generic cover.
 // Images are emitted to `/og/blog/<id>.png` and `/og/til/<id>.png`.
-
-const dateFormatter = new Intl.DateTimeFormat("en-US", {
-  year: "numeric",
-  month: "short",
-  day: "numeric",
-});
 
 interface OGPage {
   title: string;
@@ -50,7 +45,7 @@ const pages: Record<string, OGPage> = Object.fromEntries([
 
 // Build the small meta line shown under the title: site · date · #tags
 function buildSubtitle(page: OGPage): string {
-  const parts = [SITE_TITLE, dateFormatter.format(page.pubDate)];
+  const parts = [SITE_TITLE, formatShortDate(page.pubDate)];
   if (page.tags && page.tags.length > 0) {
     parts.push(
       page.tags
