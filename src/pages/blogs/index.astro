@@ -1,18 +1,14 @@
 ---
-import { getCollection } from "astro:content";
 import ArticleList from "@/components/blogs/ArticleList.astro";
 import Pagination from "@/components/blogs/Pagination.astro";
 import Content from "@/components/body/Content.astro";
 import { SITE_TITLE } from "@/consts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { BLOG_PAGE_SIZE, getSortedBlogPosts } from "@/lib/blog";
 
-const PAGE_SIZE = 3;
-
-const allPosts = (await getCollection("blog")).toSorted(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-);
-const posts = allPosts.slice(0, PAGE_SIZE);
-const lastPage = Math.max(1, Math.ceil(allPosts.length / PAGE_SIZE));
+const allPosts = await getSortedBlogPosts();
+const posts = allPosts.slice(0, BLOG_PAGE_SIZE);
+const lastPage = Math.max(1, Math.ceil(allPosts.length / BLOG_PAGE_SIZE));
 const nextUrl = lastPage > 1 ? "/blogs/2/" : undefined;
 const lastUrl = lastPage > 1 ? `/blogs/${lastPage}/` : undefined;
 ---

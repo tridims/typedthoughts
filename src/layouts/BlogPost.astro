@@ -192,12 +192,10 @@ const tocLinkClass =
     const SCROLL_OFFSET = 80;
     const SPY_OFFSET = 90;
 
-    type WindowWithScrollLock = Window & { __headerScrollLock?: boolean };
-
     let tocController: AbortController | null = null;
 
     function setHeaderScrollLock(locked: boolean) {
-      (window as WindowWithScrollLock).__headerScrollLock = locked;
+      window.__headerScrollLock = locked;
     }
 
     function cleanupToc() {
@@ -335,7 +333,8 @@ const tocLinkClass =
         "click",
         (event) => {
           if (!panel || panel.classList.contains("hidden")) return;
-          const target = event.target as HTMLElement;
+          const target = event.target;
+          if (!(target instanceof Element)) return;
           if (target.closest("[data-toc-panel], [data-toc-toggle]")) return;
           closePanel();
         },

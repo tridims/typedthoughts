@@ -1,17 +1,20 @@
 import rss from "@astrojs/rss";
-import { getCollection } from "astro:content";
+import type { APIRoute } from "astro";
 
-import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@/consts";
+import { getSortedBlogPosts } from "@/lib/blog";
 
-export async function GET(context) {
-  const posts = (await getCollection("blog")).toSorted(
-    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-  );
+export const GET: APIRoute = async ({ site }) => {
+  if (!site) {
+    throw new Error("`site` must be configured in astro.config");
+  }
+
+  const posts = await getSortedBlogPosts();
 
   return rss({
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    site: context.site,
+    site,
     items: posts.map((post) => ({
       title: post.data.title,
       pubDate: post.data.pubDate,
@@ -22,4 +25,4 @@ export async function GET(context) {
     // Auto-discovery + nicer rendering in browsers that support it.
     customData: "<language>en-us</language>",
   });
-}
+};

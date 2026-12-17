@@ -1,23 +1,21 @@
 ---
-import { getCollection, type CollectionEntry } from "astro:content";
+import type { GetStaticPaths, Page } from "astro";
+import type { CollectionEntry } from "astro:content";
 import ArticleList from "@/components/blogs/ArticleList.astro";
 import Pagination from "@/components/blogs/Pagination.astro";
 import Content from "@/components/body/Content.astro";
 import { SITE_TITLE } from "@/consts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { BLOG_PAGE_SIZE, getSortedBlogPosts } from "@/lib/blog";
 
-export async function getStaticPaths({
-  paginate,
-}: {
-  paginate: (items: unknown[], options: { pageSize: number }) => unknown[];
-}) {
-  const allPosts = await getCollection("blog");
-  // Sort posts by publication date (newest first)
-  const sortedPosts = allPosts.toSorted(
-    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-  );
+export const getStaticPaths = (async ({ paginate }) => {
+  const sortedPosts = await getSortedBlogPosts();
   // Return paginated results with 3 posts per page
-  return paginate(sortedPosts, { pageSize: 3 });
+  return paginate(sortedPosts, { pageSize: BLOG_PAGE_SIZE });
+}) satisfies GetStaticPaths;
+
+interface Props {
+  page: Page<CollectionEntry<"blog">>;
 }
 
 const { page } = Astro.props;
@@ -26,18 +24,7 @@ const {
   url,
   currentPage,
   lastPage,
-} = page as {
-  data: CollectionEntry<"blog">[];
-  url: {
-    current: string;
-    prev: string | undefined;
-    next: string | undefined;
-    first: string | undefined;
-    last: string | undefined;
-  };
-  currentPage: number;
-  lastPage: number;
-};
+} = page;
 ---
 
 <BaseLayout

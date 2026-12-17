@@ -1,9 +1,14 @@
 import rss from "@astrojs/rss";
+import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 
-import { SITE_TITLE } from "../../consts";
+import { SITE_TITLE } from "@/consts";
 
-export async function GET(context) {
+export const GET: APIRoute = async ({ site }) => {
+  if (!site) {
+    throw new Error("`site` must be configured in astro.config");
+  }
+
   const entries = (await getCollection("til")).toSorted(
     (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
   );
@@ -11,7 +16,7 @@ export async function GET(context) {
   return rss({
     title: `${SITE_TITLE} — TIL`,
     description: "Short, atomic notes on things I learned recently.",
-    site: context.site,
+    site,
     items: entries.map((entry) => ({
       title: entry.data.title,
       pubDate: entry.data.pubDate,
@@ -21,4 +26,4 @@ export async function GET(context) {
     })),
     customData: "<language>en-us</language>",
   });
-}
+};
