@@ -22,6 +22,7 @@ const blog = defineCollection({
         heroImage: z
           .object({
             image: image(),
+            alt: z.string().optional(),
             source: z.string().optional(),
             owner: z.string().optional(),
           })

@@ -13,7 +13,7 @@ const { currentPage, lastPage, prevUrl, nextUrl, firstUrl, lastUrl } =
 ---
 
 <!-- Pagination Controls -->
-<nav class="mt-8 flex justify-center items-center space-x-4">
+<nav aria-label="Pagination" class="mt-8 flex justify-center items-center space-x-4">
   {prevUrl ? (
             <a
                 class="group inline-block px-4 py-2 font-medium text-foreground text-sm transition-colors duration-300 hover:text-popover"
@@ -23,7 +23,10 @@ const { currentPage, lastPage, prevUrl, nextUrl, firstUrl, lastUrl } =
                 ← Previous
             </a>
         ) : (
-            <span class="inline-block cursor-not-allowed px-4 py-2 font-medium text-muted-foreground text-sm">
+            <span
+                aria-disabled="true"
+                class="inline-block cursor-not-allowed px-4 py-2 font-medium text-muted-foreground text-sm"
+            >
                 ← Previous
             </span>
         )}
@@ -41,7 +44,10 @@ const { currentPage, lastPage, prevUrl, nextUrl, firstUrl, lastUrl } =
                 Next →
             </a>
         ) : (
-            <span class="inline-block cursor-not-allowed px-4 py-2 font-medium text-muted-foreground text-sm">
+            <span
+                aria-disabled="true"
+                class="inline-block cursor-not-allowed px-4 py-2 font-medium text-muted-foreground text-sm"
+            >
                 Next →
             </span>
         )}
@@ -80,7 +86,10 @@ const { currentPage, lastPage, prevUrl, nextUrl, firstUrl, lastUrl } =
             ) : null}
 
     <!-- Current page -->
-    <span class="px-3 py-1 text-sm font-medium text-popover">
+    <span
+      aria-current="page"
+      class="px-3 py-1 text-sm font-medium text-popover"
+    >
       {currentPage}
     </span>
 

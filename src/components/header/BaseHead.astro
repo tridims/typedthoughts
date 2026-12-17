@@ -16,24 +16,31 @@ interface Props {
   /** Absolute path to a pre-generated OG image, e.g. `/og/blog/my-post.png`. Takes precedence over `image`. */
   ogImage?: string;
   title: string;
+  type?: "website" | "article";
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const { title, description, image = FallbackImage, ogImage } = Astro.props;
+const {
+  title,
+  description,
+  image = FallbackImage,
+  ogImage,
+  type = "website",
+} = Astro.props;
 
 // Prefer a build-time generated OG image when available, otherwise fall
 // back to the provided (or default) image asset.
 const ogImageURL = ogImage
   ? new URL(ogImage, Astro.site)
-  : new URL(image.src, Astro.url);
+  : new URL(image.src, Astro.site);
 ---
 
 <!-- Global Metadata -->
 <meta charset="utf-8">
 <meta content="width=device-width,initial-scale=1" name="viewport">
 <link href="/favicon.svg" rel="icon" type="image/svg+xml">
-<link href="/sitemap-index.xml" rel="sitemap">
+<link href="/sitemap-index.xml" rel="sitemap" type="application/xml">
 <link
   href={new URL("rss.xml", Astro.site)}
   rel="alternate"
@@ -57,18 +64,18 @@ const ogImageURL = ogImage
 <meta content={description} name="description">
 
 <!-- Open Graph / Facebook -->
-<meta content="website" property="og:type">
-<meta content={Astro.url} property="og:url">
+<meta content={type} property="og:type">
+<meta content={canonicalURL} property="og:url">
 <meta content={title} property="og:title">
 <meta content={description} property="og:description">
 <meta content={ogImageURL} property="og:image">
 
 <!-- Twitter -->
-<meta content="summary_large_image" property="twitter:card">
-<meta content={Astro.url} property="twitter:url">
-<meta content={title} property="twitter:title">
-<meta content={description} property="twitter:description">
-<meta content={ogImageURL} property="twitter:image">
+<meta content="summary_large_image" name="twitter:card">
+<meta content={canonicalURL} name="twitter:url">
+<meta content={title} name="twitter:title">
+<meta content={description} name="twitter:description">
+<meta content={ogImageURL} name="twitter:image">
 
 <ClientRouter />
 
