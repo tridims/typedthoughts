@@ -5,6 +5,12 @@ const shortDateFormatter = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC",
 });
 
+const monthYearFormatter = new Intl.DateTimeFormat("en-US", {
+  year: "numeric",
+  month: "long",
+  timeZone: "UTC",
+});
+
 /**
  * Format a date as a UTC ISO calendar day (`YYYY-MM-DD`).
  *
@@ -26,4 +32,17 @@ export function formatIsoDate(date: Date): string {
  */
 export function formatShortDate(date: Date): string {
   return shortDateFormatter.format(date);
+}
+
+/**
+ * Format a date as a month and year display string (e.g. `December 2026`).
+ *
+ * Formats in UTC so the displayed month stays stable regardless of the build
+ * machine's timezone.
+ *
+ * @param date Date to format
+ * @returns A display month and year, e.g. `December 2026`
+ */
+export function formatMonthYear(date: Date): string {
+  return monthYearFormatter.format(date);
 }
