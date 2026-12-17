@@ -5,8 +5,8 @@ type Props = HTMLAttributes<"a">;
 const { href, class: className, ...props } = Astro.props;
 ---
 
-<!-- biome-ignore lint/a11y/useAnchorContent: content is provided via slot -->
 <a
+  {...props}
   class="group relative inline"
   href={href}
   rel="noopener noreferrer"
