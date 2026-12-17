@@ -1,10 +1,8 @@
 ---
 import Content from "@/components/body/Content.astro";
-import Footer from "@/components/footer/Footer.astro";
-import BaseHead from "@/components/header/BaseHead.astro";
-import Header from "@/components/header/Header.astro";
 import ExternalLink from "@/components/utils/ExternalLink.astro";
 import { SITE_TITLE } from "@/consts";
+import BaseLayout from "@/layouts/BaseLayout.astro";
 import { Cloud, Code, Monitor, Server, Terminal } from "@lucide/astro";
 
 type UsesItem = {
@@ -175,80 +173,72 @@ const sections: UsesSection[] = [
 ];
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <BaseHead
-      description="The hardware, software, and tools I use every day."
-      title={`Uses — ${SITE_TITLE}`}
-    />
-  </head>
-  <body class="min-h-screen flex flex-col">
-    <Header />
-    <main class="pt-14 flex-1" transition:animate="fade">
-      <Content className="my-auto mt-6">
-        <div
-          class="bg-orange-300/40 dark:bg-amber-600/40 backdrop-blur-2xl text-center py-3 rounded-lg mb-10 mt-6"
-        >
-          <div class="font-title font-bold drop-shadow-lg shadow-black">
-            <Terminal class="inline mr-2 mb-1" size="1em" />
-            The gear and tools behind the work
-          </div>
-        </div>
+<BaseLayout
+  description="The hardware, software, and tools I use every day."
+  mainClass="pt-14"
+  mainTransition="fade"
+  title={`Uses — ${SITE_TITLE}`}
+>
+  <Content className="my-auto mt-6">
+    <div
+      class="bg-orange-300/40 dark:bg-amber-600/40 backdrop-blur-2xl text-center py-3 rounded-lg mb-10 mt-6"
+    >
+      <div class="font-title font-bold drop-shadow-lg shadow-black">
+        <Terminal class="inline mr-2 mb-1" size="1em" />
+        The gear and tools behind the work
+      </div>
+    </div>
 
-        <header class="mb-12">
-          <h1 class="font-title text-4xl font-bold mb-3 text-foreground">
-            Uses
-          </h1>
-          <p class="text-muted-foreground leading-relaxed">
-            A living list of the hardware, software, and tools I rely on to
-            build, ship, and tinker. Inspired by
-            <ExternalLink href="https://uses.tech">uses.tech</ExternalLink>.
-            This evolves as my setup does.
-          </p>
-        </header>
+    <header class="mb-12">
+      <h1 class="font-title text-4xl font-bold mb-3 text-foreground">
+        Uses
+      </h1>
+      <p class="text-muted-foreground leading-relaxed">
+        A living list of the hardware, software, and tools I rely on to
+        build, ship, and tinker. Inspired by
+        <ExternalLink href="https://uses.tech">uses.tech</ExternalLink>.
+        This evolves as my setup does.
+      </p>
+    </header>
 
-        <div class="flex flex-col gap-12">
-          {
-            sections.map(({ title, blurb, icon: Icon, items }) => (
-              <section>
-                <div class="flex items-center gap-3 mb-1">
-                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-neutral-700 text-popover">
-                    <Icon class="text-lg" size="1em" />
-                  </span>
-                  <h2 class="font-title text-2xl font-bold">{title}</h2>
-                </div>
-                <p class="text-sm text-muted-foreground mb-5 ml-12">{blurb}</p>
+    <div class="flex flex-col gap-12">
+      {
+        sections.map(({ title, blurb, icon: Icon, items }) => (
+          <section>
+            <div class="flex items-center gap-3 mb-1">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-neutral-700 text-popover">
+                <Icon class="text-lg" size="1em" />
+              </span>
+              <h2 class="font-title text-2xl font-bold">{title}</h2>
+            </div>
+            <p class="text-sm text-muted-foreground mb-5 ml-12">{blurb}</p>
 
-                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {items.map(({ name, description, href }) => (
-                    <li class="group rounded-xl border border-neutral-700 p-4 transition-colors duration-200 hover:border-popover hover:bg-popover/5">
-                      <div class="font-semibold text-foreground mb-1 transition-colors group-hover:text-popover">
-                        {href ? (
-                          <ExternalLink href={href}>{name}</ExternalLink>
-                        ) : (
-                          name
-                        )}
-                      </div>
-                      <p class="text-sm text-muted-foreground leading-relaxed">
-                        {description}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))
-          }
-        </div>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {items.map(({ name, description, href }) => (
+                <li class="group rounded-xl border border-neutral-700 p-4 transition-colors duration-200 hover:border-popover hover:bg-popover/5">
+                  <div class="font-semibold text-foreground mb-1 transition-colors group-hover:text-popover">
+                    {href ? (
+                      <ExternalLink href={href}>{name}</ExternalLink>
+                    ) : (
+                      name
+                    )}
+                  </div>
+                  <p class="text-sm text-muted-foreground leading-relaxed">
+                    {description}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
 
-        <p class="text-xs text-muted-foreground/70 mt-14 mb-4 italic">
-          Last updated {new Date().toLocaleDateString("en-US", {
-            year: "numeric",
-            month: "long",
-          })}.
-        </p>
-      </Content>
-      <Footer />
-    </main>
-  </body>
-</html>
+    <p class="text-xs text-muted-foreground/70 mt-14 mb-4 italic">
+      Last updated {new Date().toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+      })}.
+    </p>
+  </Content>
+</BaseLayout>

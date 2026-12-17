@@ -2,10 +2,8 @@
 import { getCollection } from "astro:content";
 import Tag from "@/components/blogs/Tag.astro";
 import Content from "@/components/body/Content.astro";
-import Footer from "@/components/footer/Footer.astro";
-import BaseHead from "@/components/header/BaseHead.astro";
-import Header from "@/components/header/Header.astro";
 import { SITE_TITLE } from "@/consts";
+import BaseLayout from "@/layouts/BaseLayout.astro";
 
 const allPosts = await getCollection("blog");
 
@@ -33,32 +31,23 @@ const tags = [...tagMap.entries()].toSorted((a, b) =>
 );
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <BaseHead
-      description="Browse all blog post tags"
-      title={`Tags — ${SITE_TITLE}`}
-    />
-  </head>
-  <body class="min-h-screen flex flex-col">
-    <Header />
-    <main class="pt-14 flex-1">
-      <Content className="my-auto mt-6">
-        <h1 class="text-3xl font-bold mb-2">Tags</h1>
-        <p class="text-muted-foreground mb-8">Browse all posts by topic.</p>
+<BaseLayout
+  description="Browse all blog post tags"
+  mainClass="pt-14"
+  title={`Tags — ${SITE_TITLE}`}
+>
+  <Content className="my-auto mt-6">
+    <h1 class="text-3xl font-bold mb-2">Tags</h1>
+    <p class="text-muted-foreground mb-8">Browse all posts by topic.</p>
 
-        {tags.length === 0 ? (
-                        <p class="text-muted-foreground">No tags yet.</p>
-                    ) : (
-                        <div class="flex flex-wrap gap-3">
-                            {tags.map(([, { label, count }]) => (
-                                <Tag count={count} tag={label} />
-                            ))}
-                        </div>
-                    )}
-      </Content>
-    </main>
-    <Footer />
-  </body>
-</html>
+    {tags.length === 0 ? (
+                    <p class="text-muted-foreground">No tags yet.</p>
+                ) : (
+                    <div class="flex flex-wrap gap-3">
+                        {tags.map(([, { label, count }]) => (
+                            <Tag count={count} tag={label} />
+                        ))}
+                    </div>
+                )}
+  </Content>
+</BaseLayout>

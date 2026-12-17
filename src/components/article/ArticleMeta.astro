@@ -1,0 +1,29 @@
+---
+import FormattedDate from "@/components/utils/FormattedDate.astro";
+
+interface Props {
+  pubDate: Date;
+  updatedDate?: Date;
+  readingTime?: string;
+}
+
+const { pubDate, updatedDate, readingTime } = Astro.props;
+---
+
+<div class="text-sm text-muted-foreground">
+  <FormattedDate date={pubDate} />
+  {readingTime && (
+    <>
+      <span class="mx-2">&bull;</span>
+      <span>{readingTime}</span>
+    </>
+  )}
+  {updatedDate && (
+    <>
+      <span class="mx-2">&bull;</span>
+      <span>
+        {"Updated on "}<FormattedDate date={updatedDate} />
+      </span>
+    </>
+  )}
+</div>

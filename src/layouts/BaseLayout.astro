@@ -1,0 +1,59 @@
+---
+import type { ImageMetadata, TransitionAnimationValue } from "astro";
+import Footer from "@/components/footer/Footer.astro";
+import BaseHead from "@/components/header/BaseHead.astro";
+import Header from "@/components/header/Header.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  image?: ImageMetadata;
+  ogImage?: string;
+  bodyClass?: string;
+  mainClass?: string;
+  mainTransition?: TransitionAnimationValue;
+}
+
+const {
+  title,
+  description,
+  image,
+  ogImage,
+  bodyClass = "",
+  mainClass = "",
+  mainTransition,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead
+      description={description}
+      image={image}
+      ogImage={ogImage}
+      title={title}
+    />
+  </head>
+  <body
+    class:list={[
+      "min-h-screen flex flex-col bg-background text-foreground",
+      bodyClass,
+    ]}
+  >
+    <Header />
+    {mainTransition ? (
+      <main
+        class:list={["flex-1", mainClass]}
+        transition:animate={mainTransition}
+      >
+        <slot />
+      </main>
+    ) : (
+      <main class:list={["flex-1", mainClass]}>
+        <slot />
+      </main>
+    )}
+    <Footer />
+  </body>
+</html>

@@ -1,37 +1,27 @@
 ---
 import { ChevronRight } from "@lucide/astro";
 import Content from "@/components/body/Content.astro";
-import Footer from "@/components/footer/Footer.astro";
-import BaseHead from "@/components/header/BaseHead.astro";
-import Header from "@/components/header/Header.astro";
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/consts";
+import BaseLayout from "@/layouts/BaseLayout.astro";
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <BaseHead description={SITE_DESCRIPTION} title={SITE_TITLE} />
-  </head>
-  <body
-    class="bg-mainlight text-maindark dark:bg-maindark dark:text-mainlight wrap-break-word leading-6 transition-colors duration-500"
-  >
-    <Header />
-    <main class="pt-14">
-      <Content>
-        <section>
-          <h1 class="text-3xl text-center font-title mt-12 mb-8">
-            Oops, not found
-          </h1>
-          <div class="text-center py-4">
-            <a
-              class="inline-flex items-center gap-1 underline underline-offset-2 decoration-indigo-500"
-              href="/"
-              >Go to Index <ChevronRight size="1em" />
-            </a>
-          </div>
-        </section>
-      </Content>
-    </main>
-    <Footer />
-  </body>
-</html>
+<BaseLayout
+  description={SITE_DESCRIPTION}
+  mainClass="pt-14"
+  title={SITE_TITLE}
+>
+  <Content>
+    <section>
+      <h1 class="text-3xl text-center font-title mt-12 mb-8">
+        Oops, not found
+      </h1>
+      <div class="text-center py-4">
+        <a
+          class="inline-flex items-center gap-1 underline underline-offset-2 decoration-indigo-500"
+          href="/"
+          >Go to Index <ChevronRight size="1em" />
+        </a>
+      </div>
+    </section>
+  </Content>
+</BaseLayout>
