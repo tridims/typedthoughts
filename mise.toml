@@ -30,3 +30,15 @@ run = "bun run dev"
 [tasks.setup-hooks]
 description = "Install prek git hooks"
 run = "prek install --hook-command 'mise exec -- prek'"
+
+[tasks.build]
+description = "Build the site for production"
+run = "bun run build"
+
+[tasks.preview]
+description = "Preview the production build"
+run = "bun run preview"
+
+[tasks.clean]
+description = "Remove build artifacts and caches"
+run = "rm -rf dist .astro"

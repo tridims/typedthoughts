@@ -51,13 +51,13 @@ typedthoughts/
 
 ## 🎯 Available Commands
 
-| Command           | What it does                     |
-| ----------------- | -------------------------------- |
-| `bun dev`         | Starts the development server    |
-| `bun build`       | Builds for production            |
-| `bun preview`     | Preview production build locally |
-| `bun astro add`   | Add integrations                 |
-| `bun astro check` | Type-check your project          |
+| Command             | What it does                     |
+| ------------------- | -------------------------------- |
+| `bun dev`           | Starts the development server    |
+| `bun build`         | Builds for production            |
+| `bun preview`       | Preview production build locally |
+| `bun astro add`     | Add integrations                 |
+| `bun run typecheck` | Type-check your project          |
 
 ## 🧹 Linting & Formatting
 
