@@ -1,0 +1,28 @@
+[tools]
+bun = "1.4.3"
+node = "26.13.1"
+prek = "0.6.1"
+
+[tasks.default]
+description = "List available tasks"
+run = "mise tasks"
+
+[tasks.install]
+description = "Install dependencies with bun"
+run = "bun install"
+
+[tasks.fix]
+description = "Run oxlint + oxfmt with autofix"
+run = "bunx oxlint --fix . && bunx oxfmt ."
+
+[tasks.check]
+description = "Run oxlint + oxfmt checks without writing"
+run = "bunx oxlint . && bunx oxfmt --check ."
+
+[tasks.dev]
+description = "Start the Astro dev server"
+run = "bun run dev"
+
+[tasks.setup-hooks]
+description = "Install prek git hooks"
+run = "prek install --hook-command 'mise exec -- prek'"
