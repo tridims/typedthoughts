@@ -15,6 +15,10 @@ run = "bun install"
 description = "Run oxlint + oxfmt with autofix"
 run = "bunx oxlint --fix . && bunx oxfmt ."
 
+[tasks.typecheck]
+description = "Type-check Astro and TypeScript files"
+run = "bun run typecheck"
+
 [tasks.check]
 description = "Run oxlint + oxfmt checks without writing"
 run = "bunx oxlint . && bunx oxfmt --check ."

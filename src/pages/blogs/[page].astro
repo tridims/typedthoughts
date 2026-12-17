@@ -1,5 +1,5 @@
 ---
-import { getCollection } from "astro:content";
+import { getCollection, type CollectionEntry } from "astro:content";
 import ArticleList from "@/components/blogs/ArticleList.astro";
 import Pagination from "@/components/blogs/Pagination.astro";
 import Content from "@/components/body/Content.astro";
@@ -29,13 +29,7 @@ const {
   currentPage,
   lastPage,
 } = page as {
-  data: {
-    id: string;
-    slug: string;
-    body: string;
-    collection: string;
-    data: Record<string, unknown>;
-  }[];
+  data: CollectionEntry<"blog">[];
   url: {
     current: string;
     prev: string | undefined;

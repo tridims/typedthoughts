@@ -7,6 +7,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "typecheck": "astro check",
     "prepare": "echo 'no prepare step'"
   },
   "dependencies": {
@@ -36,9 +37,10 @@
     "svelte": "^5.60.0",
     "tailwind-merge": "^3.7.0",
     "tailwindcss": "^4.3.5",
-    "typescript": "^7.0.2"
+    "typescript": "^6.0.3"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@tailwindcss/typography": "^0.5.20",
     "oxfmt": "0.81.0",
     "oxlint": "1.96.0",
