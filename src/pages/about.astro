@@ -13,7 +13,10 @@ import SocialLinks from "@/components/utils/SocialLinks.astro";
 <!doctype html>
 <html lang="en">
   <head>
-    <BaseHead description="About me description" title="About Me!" />
+    <BaseHead
+      description="Dimas Tri Mustakim is a software engineer from Indonesia working with backend development, DevOps, and cloud infrastructure."
+      title="About Me!"
+    />
   </head>
   <body>
     <Header title="About me!" />
@@ -39,8 +42,9 @@ import SocialLinks from "@/components/utils/SocialLinks.astro";
             <p class="text-secondary-foreground">
               Software Developer / Digital Craftsman
             </p>
-            <ExternalLink class="text-secondary-foreground"
-              >me@dimastri.com</ExternalLink
+            <ExternalLink
+              class="text-secondary-foreground"
+              href="mailto:me@dimastri.com">me@dimastri.com</ExternalLink
             >
             <div class="mt-4 flex justify-center md:justify-start">
               <SocialLinks showLabels={true} />
