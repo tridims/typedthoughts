@@ -2,28 +2,42 @@
 import FormattedDate from "@/components/utils/FormattedDate.astro";
 
 interface Props {
+  class?: string;
   pubDate: Date;
   updatedDate?: Date;
   readingTime?: string;
 }
 
-const { pubDate, updatedDate, readingTime } = Astro.props;
+const { class: className = "", pubDate, updatedDate, readingTime } =
+  Astro.props;
+
+const showUpdated =
+  updatedDate !== undefined && updatedDate.getTime() !== pubDate.getTime();
 ---
 
-<div class="text-sm text-muted-foreground">
+<div
+  class:list={[
+    "flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground",
+    className,
+  ]}
+>
   <FormattedDate date={pubDate} />
-  {readingTime && (
-    <>
-      <span class="mx-2">&bull;</span>
-      <span>{readingTime}</span>
-    </>
-  )}
-  {updatedDate && (
-    <>
-      <span class="mx-2">&bull;</span>
-      <span>
-        {"Updated on "}<FormattedDate date={updatedDate} />
-      </span>
-    </>
-  )}
+  {
+    readingTime && (
+      <>
+        <span aria-hidden="true">&middot;</span>
+        <span>{readingTime}</span>
+      </>
+    )
+  }
+  {
+    showUpdated && updatedDate && (
+      <>
+        <span aria-hidden="true">&middot;</span>
+        <span>
+          Updated on <FormattedDate date={updatedDate} />
+        </span>
+      </>
+    )
+  }
 </div>

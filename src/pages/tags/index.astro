@@ -15,22 +15,27 @@ const tags = collectTags(allPosts).toSorted((a, b) =>
 ---
 
 <BaseLayout
-  description="Browse all blog post tags"
-  mainClass="pt-14"
+  description="Browse all blog posts by topic."
   title={`Tags — ${SITE_TITLE}`}
 >
-  <Content className="my-auto mt-6">
-    <h1 class="text-3xl font-bold mb-2">Tags</h1>
-    <p class="text-muted-foreground mb-8">Browse all posts by topic.</p>
+  <Content className="py-10 sm:py-14">
+    <header class="mb-8">
+      <h1 class="font-title text-3xl font-bold tracking-tight sm:text-4xl">
+        Tags
+      </h1>
+      <p class="mt-2 text-muted-foreground">Browse all posts by topic.</p>
+    </header>
 
-    {tags.length === 0 ? (
-                    <p class="text-muted-foreground">No tags yet.</p>
-                ) : (
-                    <div class="flex flex-wrap gap-3">
-                        {tags.map(({ label, count }) => (
-                            <Tag count={count} tag={label} />
-                        ))}
-                    </div>
-                )}
+    {
+      tags.length === 0 ? (
+        <p class="text-muted-foreground">No tags yet.</p>
+      ) : (
+        <div class="flex flex-wrap gap-2.5">
+          {tags.map(({ label, count }) => (
+            <Tag count={count} tag={label} />
+          ))}
+        </div>
+      )
+    }
   </Content>
 </BaseLayout>

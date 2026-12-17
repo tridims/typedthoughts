@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { ArrowRight } from "@lucide/astro";
 import AboutMe from "@/components/about/AboutMe.astro";
 import ArticleList from "@/components/blogs/ArticleList.astro";
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/consts";
@@ -16,37 +17,42 @@ const hasMorePosts = allPosts.length > 3;
 
 <BaseLayout
   description={SITE_DESCRIPTION}
-  mainClass="pt-14"
   mainTransition="fade"
   title={SITE_TITLE}
 >
-  <article
-    class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 my-auto mt-6 flex flex-col md:flex-row"
-  >
-    <div class="w-full md:w-3/5 lg:w-3/5">
-      <ArticleList posts={posts} />
-      {hasMorePosts && (
-        <div class="mt-8 text-center">
-          <a
-            class="group inline-block px-4 py-2 font-medium text-foreground text-sm transition-colors duration-300 hover:text-popover"
-            data-astro-prefetch="viewport"
-            href="/blogs/2/"
-          >
-            See other posts
-            <span
-              class="ml-1 inline-block translate-x-1 opacity-0 transition-opacity duration-300 group-hover:translate-x-0 group-hover:opacity-100"
-            >
-              →
-            </span>
-          </a>
-        </div>
-      )}
-    </div>
+  <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+    <h1 class="sr-only">
+      Dimas Tri Mustakim — field notes on backend, DevOps, and cloud
+      infrastructure
+    </h1>
 
-    <aside
-      class="w-full md:w-2/4 lg:w-2/5 md:pl-8 lg:pl-12 mt-12 mb-12 md:mt-0"
+    <div
+      class="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-12"
     >
-      <AboutMe />
-    </aside>
-  </article>
+      <div class="min-w-0">
+        <ArticleList posts={posts} />
+        {
+          hasMorePosts && (
+            <div class="mt-6">
+              <a
+                class="group -ml-3 inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-primary transition-colors hover:bg-accent"
+                data-astro-prefetch="viewport"
+                href="/blogs/2/"
+              >
+                See other posts
+                <ArrowRight
+                  aria-hidden="true"
+                  class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
+                />
+              </a>
+            </div>
+          )
+        }
+      </div>
+
+      <aside class="min-w-0">
+        <AboutMe />
+      </aside>
+    </div>
+  </div>
 </BaseLayout>

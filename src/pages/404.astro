@@ -1,27 +1,32 @@
 ---
-import { ChevronRight } from "@lucide/astro";
+import { ArrowLeft } from "@lucide/astro";
 import Content from "@/components/body/Content.astro";
+import Button from "@/components/ui/button.astro";
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/consts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 ---
 
 <BaseLayout
   description={SITE_DESCRIPTION}
-  mainClass="pt-14"
-  title={SITE_TITLE}
+  title={`Page not found — ${SITE_TITLE}`}
 >
-  <Content>
-    <section>
-      <h1 class="text-3xl text-center font-title mt-12 mb-8">
-        Oops, not found
-      </h1>
-      <div class="text-center py-4">
-        <a
-          class="inline-flex items-center gap-1 underline underline-offset-2 decoration-indigo-500"
-          href="/"
-          >Go to Index <ChevronRight size="1em" />
-        </a>
-      </div>
-    </section>
+  <Content
+    className="flex flex-col items-center py-20 text-center sm:py-28"
+  >
+    <p
+      aria-hidden="true"
+      class="font-title text-7xl font-bold tracking-tight text-primary sm:text-8xl"
+    >
+      404
+    </p>
+    <h1 class="mt-4 font-title text-2xl font-bold tracking-tight sm:text-3xl">
+      Oops, not found
+    </h1>
+    <div class="mt-8">
+      <Button href="/">
+        <ArrowLeft aria-hidden="true" class="h-4 w-4" />
+        Go to Index
+      </Button>
+    </div>
   </Content>
 </BaseLayout>

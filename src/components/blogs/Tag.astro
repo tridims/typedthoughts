@@ -3,20 +3,33 @@ import { getTagUrl } from "@/lib/tags";
 
 interface Props {
   count?: number;
+  linked?: boolean;
   tag: string;
 }
 
-const { tag, count } = Astro.props;
+const { tag, count, linked = true } = Astro.props;
+const baseClass =
+  "inline-flex min-h-7 items-center gap-1.5 rounded-full border border-border bg-secondary/50 px-2.5 py-1 text-xs font-medium leading-none text-secondary-foreground";
+const countClass =
+  "rounded-full bg-card/80 px-1.5 py-0.5 text-[0.6875rem] font-semibold leading-none text-muted-foreground tabular-nums";
 ---
 
-<a
-  class="group inline-flex items-center gap-1.5 rounded-md border border-border bg-secondary/30 px-2.5 py-1 text-xs font-medium leading-none text-muted-foreground transition-colors duration-200 hover:border-popover hover:bg-popover/10 hover:text-popover"
-  href={getTagUrl(tag)}
->
-  <span class="leading-none">#{tag}</span>
-  {count !== undefined && (
-            <span class="rounded bg-border/70 px-1.5 py-0.5 text-[10px] text-muted-foreground/80 tabular-nums leading-none transition-colors group-hover:bg-popover/20 group-hover:text-popover">
-                {count}
-            </span>
-        )}
-</a>
+{
+  linked ? (
+    <a
+      class:list={[
+        baseClass,
+        "transition-colors hover:border-primary/40 hover:bg-secondary hover:text-primary",
+      ]}
+      href={getTagUrl(tag)}
+    >
+      <span>#{tag}</span>
+      {count !== undefined && <span class={countClass}>{count}</span>}
+    </a>
+  ) : (
+    <span class={baseClass}>
+      <span>#{tag}</span>
+      {count !== undefined && <span class={countClass}>{count}</span>}
+    </span>
+  )
+}

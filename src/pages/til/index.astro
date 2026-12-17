@@ -1,10 +1,11 @@
 ---
 import { getCollection } from "astro:content";
+import { Lightbulb, Rss } from "@lucide/astro";
+import PageBanner from "@/components/body/PageBanner.astro";
 import Content from "@/components/body/Content.astro";
 import TilListItem from "@/components/til/TilListItem.astro";
 import { SITE_TITLE } from "@/consts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { Rss } from "@lucide/astro";
 
 const entries = (await getCollection("til")).toSorted(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
@@ -13,46 +14,53 @@ const entries = (await getCollection("til")).toSorted(
 
 <BaseLayout
   description="Short, atomic notes on things I learned recently."
-  mainClass="pt-14"
   mainTransition="fade"
   title={`TIL — ${SITE_TITLE}`}
 >
-  <Content className="my-auto mt-6">
-    <div
-      class="bg-orange-300/40 dark:bg-amber-600/40 backdrop-blur-2xl text-center py-3 rounded-lg mb-10 mt-6"
-    >
-      <div class="font-title font-bold drop-shadow-lg shadow-black">
-        💡 Small things, written down
-      </div>
-    </div>
+  <Content className="py-10 sm:py-14">
+    <PageBanner class="mb-8 sm:mb-10">
+      <Lightbulb
+        aria-hidden="true"
+        class="h-4 w-4 shrink-0 text-highlight"
+      />
+      <span>Small things, written down</span>
+    </PageBanner>
 
     <header class="mb-10">
-      <h1 class="font-title text-4xl font-bold mb-3 text-foreground">
-        Today I Learned
-      </h1>
-      <p class="text-muted-foreground leading-relaxed">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <h1
+          class="font-title text-3xl font-bold tracking-tight text-foreground sm:text-4xl"
+        >
+          Today I Learned
+        </h1>
+        <a
+          class="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg border border-border bg-card px-3.5 text-sm font-medium text-secondary-foreground shadow-sm transition-colors hover:border-primary/40 hover:text-primary"
+          href="/til/rss.xml"
+          title="Subscribe to the TIL RSS feed"
+        >
+          <Rss aria-hidden="true" class="h-4 w-4" />
+          <span>Subscribe to TIL</span>
+        </a>
+      </div>
+      <p class="mt-3 max-w-[58ch] text-pretty leading-relaxed text-muted-foreground">
         A running collection of short, atomic notes — bits of knowledge I
-        picked up while building, breaking, and tinkering. Lower stakes than
-        a full blog post, but worth remembering.
+        picked up while building, breaking, and tinkering. Lower stakes than a
+        full blog post, but worth remembering.
       </p>
-      <a
-        class="group mt-4 inline-flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:border-popover hover:text-popover"
-        href="/til/rss.xml"
-        title="Subscribe to the TIL RSS feed"
-      >
-        <Rss class="h-3.5 w-3.5" />
-        <span>Subscribe to TIL</span>
-      </a>
     </header>
 
-    {entries.length === 0 ? (
-      <p class="text-muted-foreground">No TIL entries yet. Check back soon.</p>
-    ) : (
-      <section>
-        {entries.map((entry) => (
-          <TilListItem entry={entry} />
-        ))}
-      </section>
-    )}
+    {
+      entries.length === 0 ? (
+        <p class="text-muted-foreground">
+          No TIL entries yet. Check back soon.
+        </p>
+      ) : (
+        <section>
+          {entries.map((entry) => (
+            <TilListItem entry={entry} />
+          ))}
+        </section>
+      )
+    }
   </Content>
 </BaseLayout>

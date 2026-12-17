@@ -1,125 +1,143 @@
 ---
+import { ArrowLeft, ArrowRight } from "@lucide/astro";
+
 interface Props {
   currentPage: number;
-  firstUrl?: string;
   lastPage: number;
-  lastUrl?: string;
-  nextUrl?: string;
-  prevUrl?: string;
 }
 
-const { currentPage, lastPage, prevUrl, nextUrl, firstUrl, lastUrl } =
-  Astro.props;
+const { currentPage, lastPage } = Astro.props;
+
+const prevUrl =
+  currentPage > 1
+    ? currentPage === 2
+      ? "/blogs/"
+      : `/blogs/${currentPage - 1}/`
+    : undefined;
+const nextUrl =
+  currentPage < lastPage ? `/blogs/${currentPage + 1}/` : undefined;
+
+type PageItem =
+  | { type: "page"; page: number; current: boolean }
+  | { type: "ellipsis"; key: string };
+
+const pages: PageItem[] = [];
+
+if (lastPage <= 7) {
+  for (let page = 1; page <= lastPage; page++) {
+    pages.push({ type: "page", page, current: page === currentPage });
+  }
+} else {
+  pages.push({ type: "page", page: 1, current: currentPage === 1 });
+
+  const windowStart =
+    currentPage <= 2 ? 2 : Math.max(2, currentPage - 1);
+  const windowEnd =
+    currentPage >= lastPage - 1
+      ? lastPage - 1
+      : Math.min(lastPage - 1, currentPage + 1);
+
+  if (windowStart > 2) {
+    pages.push({ type: "ellipsis", key: "start" });
+  }
+
+  for (let page = windowStart; page <= windowEnd; page++) {
+    pages.push({ type: "page", page, current: page === currentPage });
+  }
+
+  if (windowEnd < lastPage - 1) {
+    pages.push({ type: "ellipsis", key: "end" });
+  }
+
+  pages.push({
+    type: "page",
+    page: lastPage,
+    current: currentPage === lastPage,
+  });
+}
+
+const navButtonClass =
+  "inline-flex h-10 items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 text-sm font-medium text-foreground shadow-sm transition-colors hover:border-primary/40 hover:text-primary";
+const navDisabledClass =
+  "inline-flex h-10 cursor-not-allowed select-none items-center gap-1.5 rounded-lg border border-border/60 px-3.5 text-sm font-medium text-muted-foreground opacity-60";
 ---
 
-<!-- Pagination Controls -->
-<nav aria-label="Pagination" class="mt-8 flex justify-center items-center space-x-4">
-  {prevUrl ? (
-            <a
-                class="group inline-block px-4 py-2 font-medium text-foreground text-sm transition-colors duration-300 hover:text-popover"
-                data-astro-prefetch="viewport"
-                href={prevUrl}
-            >
-                ← Previous
-            </a>
-        ) : (
-            <span
-                aria-disabled="true"
-                class="inline-block cursor-not-allowed px-4 py-2 font-medium text-muted-foreground text-sm"
-            >
-                ← Previous
-            </span>
-        )}
+<nav
+  aria-label="Pagination"
+  class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border/60 pt-6"
+>
+  {
+    prevUrl ? (
+      <a
+        class={navButtonClass}
+        data-astro-prefetch="viewport"
+        href={prevUrl}
+        rel="prev"
+      >
+        <ArrowLeft aria-hidden="true" class="h-4 w-4" />
+        Previous
+      </a>
+    ) : (
+      <span aria-disabled="true" class={navDisabledClass}>
+        <ArrowLeft aria-hidden="true" class="h-4 w-4" />
+        Previous
+      </span>
+    )
+  }
 
-  <span class="text-sm text-muted-foreground">
-    Page {currentPage} of {lastPage}
-  </span>
-
-  {nextUrl ? (
-            <a
-                class="group inline-block px-4 py-2 font-medium text-foreground text-sm transition-colors duration-300 hover:text-popover"
-                data-astro-prefetch="viewport"
-                href={nextUrl}
-            >
-                Next →
-            </a>
-        ) : (
+  <ol
+    class="order-first flex w-full items-center justify-center gap-1 sm:order-none sm:w-auto"
+  >
+    {
+      pages.map((item) =>
+        item.type === "ellipsis" ? (
+          <li
+            aria-hidden="true"
+            class="px-1 text-sm text-muted-foreground"
+          >
+            &hellip;
+          </li>
+        ) : item.current ? (
+          <li>
             <span
-                aria-disabled="true"
-                class="inline-block cursor-not-allowed px-4 py-2 font-medium text-muted-foreground text-sm"
+              aria-current="page"
+              class="inline-flex h-10 min-w-10 items-center justify-center rounded-lg bg-primary px-3 text-sm font-semibold text-primary-foreground tabular-nums"
             >
-                Next →
+              {item.page}
             </span>
-        )}
+          </li>
+        ) : (
+          <li>
+            <a
+              aria-label={`Page ${item.page}`}
+              class="inline-flex h-10 min-w-10 items-center justify-center rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground tabular-nums"
+              data-astro-prefetch="viewport"
+              href={item.page === 1 ? "/blogs/" : `/blogs/${item.page}/`}
+            >
+              {item.page}
+            </a>
+          </li>
+        )
+      )
+    }
+  </ol>
+
+  {
+    nextUrl ? (
+      <a
+        class={navButtonClass}
+        data-astro-prefetch="viewport"
+        href={nextUrl}
+        rel="next"
+      >
+        Next
+        <ArrowRight aria-hidden="true" class="h-4 w-4" />
+      </a>
+    ) : (
+      <span aria-disabled="true" class={navDisabledClass}>
+        Next
+        <ArrowRight aria-hidden="true" class="h-4 w-4" />
+      </span>
+    )
+  }
 </nav>
-
-<!-- Additional pagination links for easier navigation -->
-<div class="mt-4 flex justify-center">
-  <div class="flex space-x-2">
-    <!-- Show first page if we're beyond page 1 -->
-    {currentPage > 1 && firstUrl ? (
-                <>
-                    <a
-                        class="px-3 py-1 text-sm transition-colors duration-300 hover:text-popover"
-                        data-astro-prefetch="viewport"
-                        href={firstUrl}
-                    >
-                        1
-                    </a>
-                    {currentPage > 3 ? (
-                        <span class="px-2 py-1 text-muted-foreground text-sm">
-                            ...
-                        </span>
-                    ) : null}
-                </>
-            ) : null}
-
-    <!-- Show previous page if it's not page 1 -->
-    {prevUrl && currentPage > 2 ? (
-                <a
-                    class="px-3 py-1 text-sm transition-colors duration-300 hover:text-popover"
-                    data-astro-prefetch="viewport"
-                    href={prevUrl}
-                >
-                    {currentPage - 1}
-                </a>
-            ) : null}
-
-    <!-- Current page -->
-    <span
-      aria-current="page"
-      class="px-3 py-1 text-sm font-medium text-popover"
-    >
-      {currentPage}
-    </span>
-
-    <!-- Show next page if it's not the last page and not adjacent to last -->
-    {nextUrl && currentPage < lastPage - 1 ? (
-                <a
-                    class="px-3 py-1 text-sm transition-colors duration-300 hover:text-popover"
-                    data-astro-prefetch="viewport"
-                    href={nextUrl}
-                >
-                    {currentPage + 1}
-                </a>
-            ) : null}
-
-    <!-- Show last page if we're before it -->
-    {currentPage < lastPage && lastUrl ? (
-                <>
-                    {currentPage < lastPage - 2 ? (
-                        <span class="px-2 py-1 text-muted-foreground text-sm">
-                            ...
-                        </span>
-                    ) : null}
-                    <a
-                        class="px-3 py-1 text-sm transition-colors duration-300 hover:text-popover"
-                        data-astro-prefetch="viewport"
-                        href={lastUrl}
-                    >
-                        {lastPage}
-                    </a>
-                </>
-            ) : null}
-  </div>
-</div>

@@ -10,14 +10,15 @@ const { id, class: className = "" } = Astro.props;
 <div
   id={id}
   class:list={[
-    "prose prose-lg dark:prose-invert max-w-none",
-    "prose-headings:text-foreground",
-    "prose-p:text-foreground",
-    "prose-a:text-orange-500 prose-a:no-underline hover:prose-a:underline",
-    "prose-strong:text-foreground",
-    "prose-blockquote:border-orange-500 prose-blockquote:text-muted-foreground",
-    "prose-li:marker:text-orange-500",
-    "prose-code:rounded-md prose-code:px-1.5 prose-code:py-1 prose-code:font-mono prose-code:text-sm",
+    "prose prose-base mx-auto max-w-[58ch] dark:prose-invert sm:prose-lg",
+    "prose-headings:font-title prose-headings:tracking-tight prose-headings:text-foreground",
+    "prose-h2:text-2xl prose-h3:text-xl",
+    "prose-p:leading-relaxed prose-p:text-foreground prose-p:text-pretty",
+    "prose-a:font-medium prose-a:text-highlight prose-a:no-underline prose-a:underline-offset-4 hover:prose-a:underline",
+    "prose-strong:font-semibold prose-strong:text-foreground",
+    "prose-blockquote:border-highlight/70 prose-blockquote:text-muted-foreground",
+    "prose-li:marker:text-highlight",
+    "[&_:not(pre)>code]:rounded-md [&_:not(pre)>code]:bg-secondary/70 [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-[0.85em] [&_:not(pre)>code]:font-medium [&_:not(pre)>code]:text-foreground [&_:not(pre)>code]:before:content-none [&_:not(pre)>code]:after:content-none",
     className,
   ]}
 >

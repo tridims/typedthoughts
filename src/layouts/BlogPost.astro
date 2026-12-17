@@ -2,6 +2,7 @@
 import type { MarkdownHeading } from "astro";
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
+import { ArrowLeft } from "@lucide/astro";
 import ArticleMeta from "@/components/article/ArticleMeta.astro";
 import Prose from "@/components/article/Prose.astro";
 import Tag from "@/components/blogs/Tag.astro";
@@ -28,80 +29,102 @@ const {
 } = Astro.props;
 
 const tocItems = headings.filter(
-  (heading) => heading.depth >= 2 && heading.depth <= 3,
+  (heading) => heading.depth >= 2 && heading.depth <= 3
 );
 const hasToc = tocItems.length > 0;
 const tocLinkClass =
-  "block border-l-2 border-transparent py-0.5 text-muted-foreground transition-colors duration-200 hover:text-orange-500";
+  "block border-l-2 border-transparent py-1 pr-2 text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground";
 ---
 
 <BaseLayout
   description={description}
-  mainClass="pt-20"
+  mainClass="pt-16"
   ogImage={ogImage}
   title={title}
   type="article"
 >
-  <article class="max-w-3xl mx-auto px-6 py-12">
+  <article class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <a
+      class="mb-8 inline-flex min-h-6 items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+      href="/blogs/"
+    >
+      <ArrowLeft aria-hidden="true" class="h-4 w-4" />
+      All posts
+    </a>
+
     <!-- Post Header: Contains metadata -->
     <header class="mb-8 text-center">
-      {heroImage && (
-                        <div class="mb-8">
-                            <Image
-                                alt={heroImage.alt ?? title}
-                                transition:animate="slide"
-                                class="h-auto w-full rounded-xl border border-border"
-                                height={510}
-                                transition:name={title}
-                                src={heroImage.image}
-                                width={1020}
-                            />
-                            {heroImage.source && (
-                                <p class="mt-2 text-muted-foreground text-xs">
-                                    Image by{" "}
-                                    <a class="hover:underline" href={heroImage.source} rel="noopener noreferrer" target="_blank">
-                                        {heroImage.owner}
-                                    </a>
-                                </p>
-                            )}
-                        </div>
-                    )}
+      {
+        heroImage && (
+          <figure class="mb-8">
+            <Image
+              alt={heroImage.alt ?? title}
+              class="h-auto w-full rounded-xl border border-border"
+              height={Math.round(
+                (1020 * heroImage.image.height) / heroImage.image.width
+              )}
+              sizes="(max-width: 768px) 100vw, 704px"
+              src={heroImage.image}
+              width={1020}
+              widths={[480, 720, 1020]}
+            />
+            {heroImage.source && (
+              <figcaption class="mt-2 text-xs text-muted-foreground">
+                Image by{" "}
+                <a
+                  class="underline underline-offset-2 transition-colors hover:text-foreground"
+                  href={heroImage.source}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {heroImage.owner ?? "the original author"}
+                </a>
+              </figcaption>
+            )}
+          </figure>
+        )
+      }
 
       <h1
-        class="text-4xl md:text-5xl font-extrabold tracking-tight text-balance mb-4"
+        class="mb-4 font-title text-3xl font-bold leading-[1.15] tracking-tight text-balance sm:text-4xl sm:leading-[1.12] lg:text-[2.75rem]"
       >
         {title}
       </h1>
 
-      <p class="text-lg text-muted-foreground mb-4">
+      <p
+        class="mx-auto mb-5 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg"
+      >
         {description}
       </p>
 
       <ArticleMeta
+        class="justify-center"
         pubDate={pubDate}
         readingTime={readingTime}
         updatedDate={updatedDate}
       />
 
-      {externalPost && (
-                        <p class="mt-2 text-muted-foreground text-sm">
-                            Also available on{" "}
-                            <ExternalLink href={externalPost}>
-                                another platform
-                            </ExternalLink>.
-                        </p>
-                    )}
+      {
+        externalPost && (
+          <p class="mt-3 text-sm text-muted-foreground">
+            Also available on{" "}
+            <ExternalLink href={externalPost}>another platform</ExternalLink>.
+          </p>
+        )
+      }
 
-      {tags && tags.length > 0 && (
-        <div class="mt-4 flex flex-wrap justify-center gap-2">
-          {tags.map((tag) => (
-            <Tag tag={tag} />
-          ))}
-        </div>
-      )}
+      {
+        tags && tags.length > 0 && (
+          <div class="mt-4 flex flex-wrap justify-center gap-2">
+            {tags.map((tag) => (
+              <Tag tag={tag} />
+            ))}
+          </div>
+        )
+      }
     </header>
 
-    <hr class="border-border my-8">
+    <hr class="mb-8 border-border/70">
 
     <!-- Post Content: Styled with Tailwind Typography -->
     <Prose id="post-content">
@@ -109,62 +132,16 @@ const tocLinkClass =
     </Prose>
   </article>
 
-  {hasToc && (
-    <>
-      {/* Table of contents: sticky on desktop */}
-      <aside class="hidden xl:block fixed top-28 right-6 w-64 max-h-[70vh] overflow-y-auto overscroll-contain">
-        <p class="mb-3 font-semibold text-foreground text-xs uppercase tracking-wider">
-          On this page
-        </p>
-        <nav aria-label="Table of contents">
-          <ul class="space-y-2 border-l border-border text-sm">
-            {tocItems.map((heading) => (
-              <li>
-                <a
-                  class={`${tocLinkClass} ${heading.depth === 3 ? "pl-6" : "pl-4"}`}
-                  data-toc-link={heading.slug}
-                  href={`#${heading.slug}`}
-                >
-                  {heading.text}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </aside>
-
-      {/* Table of contents: collapsible on mobile */}
-      <div class="xl:hidden">
-        <button
-          aria-controls="toc-mobile-panel"
-          aria-expanded="false"
-          aria-label="Toggle table of contents"
-          class="fixed right-4 bottom-6 z-50 flex h-12 w-12 items-center justify-center rounded-full border border-border bg-background text-foreground shadow-lg"
-          data-toc-toggle
-          type="button"
-        >
-          <svg
-            aria-hidden="true"
-            class="h-5 w-5"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            viewBox="0 0 24 24"
-          >
-            <path d="M4 6h16M4 12h16M4 18h10" stroke-linecap="round" />
-          </svg>
-        </button>
-
-        <div
-          class="fixed right-4 bottom-20 z-50 hidden max-h-[60vh] w-72 overflow-y-auto overscroll-contain rounded-xl border border-border bg-background p-4 shadow-xl"
-          data-toc-panel
-          id="toc-mobile-panel"
-        >
-          <p class="mb-3 font-semibold text-foreground text-xs uppercase tracking-wider">
+  {
+    hasToc && (
+      <>
+        {/* Table of contents: sticky on desktop */}
+        <aside class="fixed right-4 top-24 hidden max-h-[70vh] w-56 overflow-y-auto overscroll-contain xl:block">
+          <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             On this page
           </p>
           <nav aria-label="Table of contents">
-            <ul class="space-y-2 border-l border-border text-sm">
+            <ul class="space-y-0.5 border-l border-border text-sm">
               {tocItems.map((heading) => (
                 <li>
                   <a
@@ -178,10 +155,58 @@ const tocLinkClass =
               ))}
             </ul>
           </nav>
+        </aside>
+
+        {/* Table of contents: collapsible on mobile */}
+        <div class="xl:hidden">
+          <button
+            aria-controls="toc-mobile-panel"
+            aria-expanded="false"
+            aria-label="Toggle table of contents"
+            class="fixed bottom-6 right-4 z-50 flex h-12 w-12 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-lg"
+            data-toc-toggle
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="h-5 w-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path d="M4 6h16M4 12h16M4 18h10" stroke-linecap="round" />
+            </svg>
+          </button>
+
+          <div
+            class="fixed bottom-20 right-4 z-50 hidden max-h-[60vh] w-72 overflow-y-auto overscroll-contain rounded-xl border border-border bg-card p-4 shadow-xl"
+            data-toc-panel
+            id="toc-mobile-panel"
+          >
+            <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              On this page
+            </p>
+            <nav aria-label="Table of contents">
+              <ul class="space-y-0.5 border-l border-border text-sm">
+                {tocItems.map((heading) => (
+                  <li>
+                    <a
+                      class={`${tocLinkClass} ${heading.depth === 3 ? "pl-6" : "pl-4"}`}
+                      data-toc-link={heading.slug}
+                      href={`#${heading.slug}`}
+                    >
+                      {heading.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
         </div>
-      </div>
-    </>
-  )}
+      </>
+    )
+  }
 
   <style is:global>
     #post-content :is(h2, h3) {
@@ -209,7 +234,7 @@ const tocLinkClass =
       cleanupToc();
 
       const links = Array.from(
-        document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]"),
+        document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]")
       );
       if (links.length === 0) return;
 
@@ -235,8 +260,8 @@ const tocLinkClass =
       function markActive(id: string) {
         for (const link of links) {
           const active = link.dataset.tocLink === id;
-          link.classList.toggle("text-orange-500", active);
-          link.classList.toggle("border-orange-500", active);
+          link.classList.toggle("text-highlight", active);
+          link.classList.toggle("border-highlight", active);
           link.classList.toggle("border-transparent", !active);
           link.classList.toggle("text-muted-foreground", !active);
         }
@@ -285,9 +310,11 @@ const tocLinkClass =
         });
       }
 
-      function closePanel() {
-        panel?.classList.add("hidden");
+      function closePanel(returnFocus = false) {
+        if (!panel || panel.classList.contains("hidden")) return;
+        panel.classList.add("hidden");
         toggle?.setAttribute("aria-expanded", "false");
+        if (returnFocus) toggle?.focus();
       }
 
       for (const link of links) {
@@ -313,11 +340,17 @@ const tocLinkClass =
               target.getBoundingClientRect().top +
               window.scrollY -
               SCROLL_OFFSET;
-            window.scrollTo({ top, behavior: "smooth" });
+            const reduceMotion = window.matchMedia(
+              "(prefers-reduced-motion: reduce)"
+            ).matches;
+            window.scrollTo({
+              top,
+              behavior: reduceMotion ? "auto" : "smooth",
+            });
             history.replaceState(null, "", `#${id}`);
             scheduleRelease();
           },
-          { signal },
+          { signal }
         );
       }
 
@@ -327,7 +360,15 @@ const tocLinkClass =
           const open = panel?.classList.toggle("hidden") === false;
           toggle.setAttribute("aria-expanded", String(open));
         },
-        { signal },
+        { signal }
+      );
+
+      document.addEventListener(
+        "keydown",
+        (event) => {
+          if (event.key === "Escape") closePanel(true);
+        },
+        { signal }
       );
 
       document.addEventListener(
@@ -339,7 +380,7 @@ const tocLinkClass =
           if (target.closest("[data-toc-panel], [data-toc-toggle]")) return;
           closePanel();
         },
-        { signal },
+        { signal }
       );
 
       window.addEventListener("scroll", onScroll, { passive: true, signal });

@@ -1,5 +1,6 @@
 ---
 import Content from "@/components/body/Content.astro";
+import PageBanner from "@/components/body/PageBanner.astro";
 import ExternalLink from "@/components/utils/ExternalLink.astro";
 import { SITE_TITLE } from "@/consts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -78,49 +79,50 @@ const sections: NowSection[] = [
 
 <BaseLayout
   description="What I'm focused on, building, and learning right now."
-  mainClass="pt-14"
   mainTransition="fade"
   title={`Now — ${SITE_TITLE}`}
 >
-  <Content className="my-auto mt-6">
-    <div
-      class="bg-orange-300/40 dark:bg-amber-600/40 backdrop-blur-2xl text-center py-3 rounded-lg mb-10 mt-6"
-    >
-      <div class="font-title font-bold drop-shadow-lg shadow-black">
-        <Clock class="inline mr-2 mb-1" size="1em" />
-        What I'm up to these days
-      </div>
-    </div>
+  <Content className="py-10 sm:py-14">
+    <PageBanner class="mb-8 sm:mb-10">
+      <Clock aria-hidden="true" class="h-4 w-4 shrink-0 text-highlight" />
+      <span>What I'm up to these days</span>
+    </PageBanner>
 
-    <header class="mb-12">
-      <h1 class="font-title text-4xl font-bold mb-3 text-foreground">
+    <header class="mb-10 sm:mb-12">
+      <h1
+        class="mb-3 font-title text-3xl font-bold tracking-tight text-foreground sm:text-4xl"
+      >
         Now
       </h1>
-      <p class="text-muted-foreground leading-relaxed">
+      <p class="max-w-[58ch] text-pretty leading-relaxed text-muted-foreground">
         A snapshot of what I'm focused on at this point in my life — work,
-        side projects, and what I'm learning. Inspired by
-        <ExternalLink href="https://nownownow.com">
-          Derek Sivers' /now page movement</ExternalLink
+        side projects, and what I'm learning. Inspired by{" "}
+        <ExternalLink href="https://nownownow.com"
+          >Derek Sivers' /now page movement</ExternalLink
         >. It changes as life does.
       </p>
     </header>
 
-    <div class="flex flex-col gap-12">
+    <div class="flex flex-col gap-10 sm:gap-12">
       {
         sections.map(({ title, blurb, icon: Icon, items }) => (
           <section>
-            <div class="flex items-center gap-3 mb-1">
-              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-neutral-700 text-popover">
-                <Icon class="text-lg" size="1em" />
+            <div class="mb-4 flex items-center gap-3">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-card text-primary shadow-sm">
+                <Icon aria-hidden="true" class="h-[1.15rem] w-[1.15rem]" />
               </span>
-              <h2 class="font-title text-2xl font-bold">{title}</h2>
+              <div>
+                <h2 class="font-title text-xl font-semibold tracking-tight sm:text-2xl">
+                  {title}
+                </h2>
+                <p class="text-pretty text-sm text-muted-foreground">{blurb}</p>
+              </div>
             </div>
-            <p class="text-sm text-muted-foreground mb-5 ml-12">{blurb}</p>
 
             <ul class="flex flex-col gap-3">
               {items.map(({ text }) => (
-                <li class="rounded-xl border border-neutral-700 p-4 transition-colors duration-200 hover:border-popover hover:bg-popover/5">
-                  <p class="text-sm text-foreground leading-relaxed">
+                <li class="rounded-xl border border-border bg-card p-4">
+                  <p class="text-pretty text-sm leading-relaxed text-foreground sm:text-[0.9375rem]">
                     {text}
                   </p>
                 </li>
@@ -131,7 +133,7 @@ const sections: NowSection[] = [
       }
     </div>
 
-    <p class="text-xs text-muted-foreground/70 mt-14 mb-4 italic">
+    <p class="mt-12 text-xs text-muted-foreground">
       Last updated {formatMonthYear(LAST_UPDATED)}.
     </p>
   </Content>

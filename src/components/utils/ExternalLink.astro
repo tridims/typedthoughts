@@ -1,23 +1,30 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 
-type Props = HTMLAttributes<"a">;
-const { href, class: className, ...props } = Astro.props;
+interface Props extends HTMLAttributes<"a"> {
+  underline?: boolean;
+}
+
+const {
+  href,
+  class: className,
+  underline = true,
+  ...props
+} = Astro.props;
+const isExternal = typeof href === "string" && /^https?:\/\//.test(href);
 ---
 
 <a
   {...props}
-  class="group relative inline"
+  class:list={[
+    "transition-colors hover:text-primary",
+    underline && "underline decoration-border decoration-2 underline-offset-[3px] hover:decoration-primary",
+    className,
+  ]}
   href={href}
-  rel="noopener noreferrer"
-  target="_blank"
+  rel={isExternal ? "noopener noreferrer" : undefined}
+  target={isExternal ? "_blank" : undefined}
 >
-  <span
-    class={`relative z-10 group-hover:text-secondary-foreground ${className}`}
-  >
-    <slot />
-  </span>
-  <span
-    class="absolute left-0 right-0 bottom-0 h-0.5 transition-all bg-accent z-0 group-hover:h-full"
-  ></span>
+  <slot />
+  {isExternal && <span class="sr-only"> (opens in new tab)</span>}
 </a>

@@ -1,7 +1,9 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { ArrowLeft } from "@lucide/astro";
 import ArticleMeta from "@/components/article/ArticleMeta.astro";
 import Prose from "@/components/article/Prose.astro";
+import Tag from "@/components/blogs/Tag.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 
 type Props = CollectionEntry<"til">["data"] & { ogImage?: string };
@@ -11,53 +13,40 @@ const { title, description, pubDate, updatedDate, tags, ogImage } = Astro.props;
 
 <BaseLayout
   description={description ?? title}
-  mainClass="pt-20"
   ogImage={ogImage}
   title={title}
   type="article"
 >
-  <article class="max-w-2xl mx-auto px-6 py-12">
-    <div class="mb-6">
-      <a
-        class="text-sm text-muted-foreground hover:text-foreground transition-colors duration-200"
-        href="/til/"
-      >
-        ← All TIL
-      </a>
-    </div>
+  <article class="mx-auto max-w-2xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <a
+      class="mb-8 inline-flex min-h-6 items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+      href="/til/"
+    >
+      <ArrowLeft aria-hidden="true" class="h-4 w-4" />
+      All TIL
+    </a>
 
     <header class="mb-8">
-      <div
-        class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-popover mb-3"
-      >
-        <span
-          class="flex h-5 w-5 items-center justify-center rounded border border-popover/40"
-        >
-          💡
-        </span>
-        Today I Learned
-      </div>
-
       <h1
-        class="text-3xl md:text-4xl font-extrabold tracking-tight text-balance mb-3"
+        class="mb-4 font-title text-3xl font-bold leading-tight tracking-tight text-balance sm:text-4xl"
       >
         {title}
       </h1>
 
       <ArticleMeta pubDate={pubDate} updatedDate={updatedDate} />
 
-      {tags && tags.length > 0 && (
-        <div class="mt-4 flex flex-wrap gap-2">
-          {tags.map((tag) => (
-            <span class="inline-flex items-center rounded-md border border-border bg-secondary/30 px-2.5 py-1 text-xs font-medium leading-none text-muted-foreground">
-              #{tag}
-            </span>
-          ))}
-        </div>
-      )}
+      {
+        tags && tags.length > 0 && (
+          <div class="mt-4 flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <Tag linked={false} tag={tag} />
+            ))}
+          </div>
+        )
+      }
     </header>
 
-    <hr class="border-border my-8">
+    <hr class="mb-8 border-border/70">
 
     <Prose>
       <slot />

@@ -10,7 +10,7 @@ const { className = "", width = 40, height = 40 } = Astro.props;
 
 <svg
   aria-hidden="true"
-  class={`inline-block w-5 transition-transform group-hover:rotate-20 ${className}`}
+  class={`inline-block shrink-0 transition-transform duration-200 ease-out group-hover:rotate-12 motion-reduce:transition-none ${className}`}
   fill="currentColor"
   height={height}
   preserveAspectRatio="xMidYMid meet"

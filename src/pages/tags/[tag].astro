@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { ArrowLeft } from "@lucide/astro";
 import ArticleList from "@/components/blogs/ArticleList.astro";
 import Content from "@/components/body/Content.astro";
 import { SITE_TITLE } from "@/consts";
@@ -29,26 +30,26 @@ const { label, posts } = Astro.props;
 
 <BaseLayout
   description={`All posts tagged with ${label}`}
-  mainClass="pt-14"
+  mainTransition="fade"
   title={`#${label} — ${SITE_TITLE}`}
 >
-  <Content className="my-auto mt-6">
-    <div class="mb-6">
-      <a
-        class="text-sm text-muted-foreground hover:text-foreground transition-colors duration-200"
-        href="/tags/"
-      >
-        ← All tags
-      </a>
-    </div>
+  <Content className="py-10 sm:py-14">
+    <a
+      class="mb-8 inline-flex min-h-6 items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+      href="/tags/"
+    >
+      <ArrowLeft aria-hidden="true" class="h-4 w-4" />
+      All tags
+    </a>
 
-    <h1 class="text-3xl font-bold mb-2">
-      <span class="text-muted-foreground font-normal">#</span>{label}
-    </h1>
-    <p class="text-muted-foreground mb-8">
-      {posts.length}
-      post{posts.length === 1 ? "" : "s"}
-    </p>
+    <header class="mb-8">
+      <h1 class="font-title text-3xl font-bold tracking-tight sm:text-4xl">
+        <span class="font-medium text-muted-foreground">#</span>{label}
+      </h1>
+      <p class="mt-2 text-muted-foreground">
+        {`${posts.length} ${posts.length === 1 ? "post" : "posts"}`}
+      </p>
+    </header>
 
     <ArticleList posts={posts} />
   </Content>

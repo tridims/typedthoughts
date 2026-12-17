@@ -1,7 +1,8 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { ArrowUpRight } from "@lucide/astro";
 import { marked } from "marked";
-import { formatIsoDate } from "@/lib/date";
+import { formatShortDate } from "@/lib/date";
 import { formatReadingTime } from "@/lib/readingTime";
 import Tag from "./Tag.astro";
 
@@ -12,41 +13,50 @@ interface Props {
 const { post } = Astro.props;
 const { title, pubDate, shorts, tags } = post.data;
 
-const formattedDate = formatIsoDate(pubDate);
+const formattedDate = formatShortDate(pubDate);
 const readingTime = formatReadingTime(post.body);
-const htmlShorts = await marked.parse(shorts);
+const parsedShorts = await marked.parse(shorts);
+const firstParagraph = parsedShorts.match(/<p>[\s\S]*?<\/p>/)?.[0] ?? "";
 ---
 
-<article class="py-4">
+<article
+  class="border-b border-border/60 py-6 first:pt-0 last:border-b-0 last:pb-0"
+>
   <a
-    class="block group"
+    class="group block rounded-lg"
     data-astro-prefetch="viewport"
     href={`/blogs/${post.id}/`}
   >
-    <time class="font-mono text-sm text-muted" datetime={pubDate.toISOString()}>
-      {formattedDate}
-    </time>
-    <span class="font-mono text-sm text-muted mx-2" aria-hidden="true">&middot;</span>
-    <span class="font-mono text-sm text-muted">{readingTime}</span>
+    <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
+      <time datetime={pubDate.toISOString()}>{formattedDate}</time>
+      <span aria-hidden="true">&middot;</span>
+      <span>{readingTime}</span>
+    </div>
     <h2
-      class="text-xl font-bold text-foreground mt-2 group-hover:text-popover transition-colors duration-300 flex items-center gap-2"
+      class="mt-2 flex items-start gap-2 font-title text-xl font-semibold leading-snug tracking-tight text-pretty text-foreground transition-colors duration-200 group-hover:text-primary sm:text-2xl"
     >
-      {title.toUpperCase()}
-      <span
-        class="text-popover opacity-0 group-hover:opacity-100 transition-opacity duration-300 -translate-x-2 group-hover:translate-x-0"
-        >↗</span
-      >
+      <span>{title}</span>
+      <ArrowUpRight
+        aria-hidden="true"
+        class="mt-1 h-5 w-5 shrink-0 -translate-x-1 translate-y-1 text-primary opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none"
+      />
     </h2>
-    <div
-      class="text-foreground mt-3 prose prose-blockquote:text-foreground"
-      set:html={htmlShorts}
-    />
+    {
+      firstParagraph && (
+        <div
+          class="prose prose-sm mt-3 max-w-[58ch] border-l-2 border-highlight/60 pl-4 italic text-muted-foreground prose-p:my-0 prose-p:line-clamp-3 prose-p:leading-relaxed prose-p:text-pretty prose-strong:font-semibold prose-strong:text-foreground [&_:not(pre)>code]:rounded [&_:not(pre)>code]:bg-secondary/70 [&_:not(pre)>code]:px-1 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-[0.85em] [&_:not(pre)>code]:not-italic [&_:not(pre)>code]:before:content-none [&_:not(pre)>code]:after:content-none sm:prose-base"
+          set:html={firstParagraph}
+        />
+      )
+    }
   </a>
-  {tags && tags.length > 0 && (
-            <div class="mt-3 flex flex-wrap gap-2">
-                {tags.map((tag) => (
-                    <Tag tag={tag} />
-                ))}
-            </div>
-        )}
+  {
+    tags && tags.length > 0 && (
+      <div class="mt-3.5 flex flex-wrap gap-2">
+        {tags.map((tag) => (
+          <Tag tag={tag} />
+        ))}
+      </div>
+    )
+  }
 </article>

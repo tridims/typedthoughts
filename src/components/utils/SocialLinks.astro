@@ -12,44 +12,40 @@ const socialLinks = [
   {
     name: "GitHub",
     url: "https://github.com/tridims",
-    color: "hover:text-gray-900 dark:hover:text-gray-100",
   },
   {
     name: "LinkedIn",
     url: "https://linkedin.com/in/dimastrim",
-    color: "hover:text-blue-600",
   },
   {
     name: "Medium",
     url: "https://medium.com/@tridims",
-    color: "hover:text-green-600",
   },
   {
     name: "Credly",
     url: "https://www.credly.com/users/dimas-tri-mustakim/badges/credly",
-    color: "hover:text-orange-500",
   },
 ] as const;
 ---
 
 <div
-  class={`flex flex-wrap items-center justify-center gap-x-4 gap-y-2 md:justify-start ${className}`}
+  class={`flex flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:gap-x-4 md:justify-start ${className}`}
   {...props}
 >
-  {socialLinks.map(({ name, url, color }) => (
-    <a
-      aria-label={`Visit my ${name} profile`}
-      class={`group flex items-center gap-2 text-secondary-foreground transition-colors duration-200 ${color}`}
-      href={url}
-      rel="noopener noreferrer"
-      target="_blank"
-    >
-      <SocialIcon class="text-xl" name={name} />
-      {showLabels && (
-        <span class="font-medium text-sm group-hover:underline">
-          {name}
-        </span>
-      )}
-    </a>
-  ))}
+  {
+    socialLinks.map(({ name, url }) => (
+      <a
+        aria-label={`Visit my ${name} profile (opens in new tab)`}
+        class="group inline-flex min-h-9 items-center gap-2 rounded-md text-secondary-foreground transition-colors hover:text-primary"
+        href={url}
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        <SocialIcon class="text-xl" name={name} />
+        {showLabels && (
+          <span class="text-sm font-medium group-hover:underline">{name}</span>
+        )}
+      </a>
+    ))
+  }
 </div>

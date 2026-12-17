@@ -39,7 +39,25 @@ const ogImageURL = ogImage
 <!-- Global Metadata -->
 <meta charset="utf-8">
 <meta content="width=device-width,initial-scale=1" name="viewport">
+<meta content="light dark" name="color-scheme">
+<meta
+  content="#f1f0f3"
+  media="(prefers-color-scheme: light)"
+  name="theme-color"
+>
+<meta
+  content="#1b1b21"
+  media="(prefers-color-scheme: dark)"
+  name="theme-color"
+>
 <link href="/favicon.svg" rel="icon" type="image/svg+xml">
+<link
+  crossorigin
+  href="/fonts/rubik-latin.woff2"
+  as="font"
+  rel="preload"
+  type="font/woff2"
+>
 <link href="/sitemap-index.xml" rel="sitemap" type="application/xml">
 <link
   href={new URL("rss.xml", Astro.site)}
@@ -66,6 +84,7 @@ const ogImageURL = ogImage
 <!-- Open Graph / Facebook -->
 <meta content={type} property="og:type">
 <meta content={canonicalURL} property="og:url">
+<meta content={SITE_TITLE} property="og:site_name">
 <meta content={title} property="og:title">
 <meta content={description} property="og:description">
 <meta content={ogImageURL} property="og:image">

@@ -4,7 +4,7 @@ import type { CollectionEntry } from "astro:content";
 import ArticleList from "@/components/blogs/ArticleList.astro";
 import Pagination from "@/components/blogs/Pagination.astro";
 import Content from "@/components/body/Content.astro";
-import { SITE_TITLE } from "@/consts";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@/consts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { BLOG_PAGE_SIZE, getSortedBlogPosts } from "@/lib/blog";
 
@@ -19,33 +19,24 @@ interface Props {
 }
 
 const { page } = Astro.props;
-const {
-  data: posts,
-  url,
-  currentPage,
-  lastPage,
-} = page;
+const { data: posts, currentPage, lastPage } = page;
 ---
 
 <BaseLayout
-  description="Blog posts listing"
-  mainClass="pt-14"
+  description={SITE_DESCRIPTION}
   mainTransition="fade"
-  title={`${SITE_TITLE} - Blog Page ${currentPage}`}
+  title={`Blog — Page ${currentPage} — ${SITE_TITLE}`}
 >
-  <Content className="my-auto mt-6 flex flex-row">
-    <div class="w-full">
-      <h1 class="text-3xl font-bold mb-6">Blogs Page {currentPage}</h1>
-      <ArticleList posts={posts} />
+  <Content className="py-10 sm:py-14">
+    <header class="mb-8">
+      <h1 class="font-title text-3xl font-bold tracking-tight sm:text-4xl">
+        Blog
+      </h1>
+      <p class="mt-2 text-muted-foreground">{SITE_DESCRIPTION}</p>
+    </header>
 
-      <Pagination
-        currentPage={currentPage}
-        firstUrl={url.first}
-        lastPage={lastPage}
-        lastUrl={url.last}
-        nextUrl={url.next}
-        prevUrl={url.prev}
-      />
-    </div>
+    <ArticleList posts={posts} />
+
+    <Pagination currentPage={currentPage} lastPage={lastPage} />
   </Content>
 </BaseLayout>

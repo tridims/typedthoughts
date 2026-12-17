@@ -2,15 +2,13 @@
 import LogoIcon from "./CustomLogo.astro";
 ---
 
-<a class="inline-block" data-astro-prefetch href="/">
-  <div class="font-bold inline-flex items-center leading-5 group">
-    <LogoIcon
-      className="transition-transform duration-200 ease-in-out group-hover:rotate-20"
-      height={35}
-      width={35}
-    />
-    <span class="font-title font-bold p-2 text-2xl ml-2">
-      Dimas Tri Mustakim
-    </span>
-  </div>
+<a
+  class="group inline-flex h-11 items-center gap-2.5 rounded-lg text-foreground transition-colors hover:text-primary"
+  data-astro-prefetch
+  href="/"
+>
+  <LogoIcon className="h-8 w-8" />
+  <span class="font-title text-lg font-semibold tracking-tight sm:text-xl"
+    >Dimas Tri Mustakim</span
+  >
 </a>
