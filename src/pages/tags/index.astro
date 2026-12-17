@@ -4,30 +4,13 @@ import Tag from "@/components/blogs/Tag.astro";
 import Content from "@/components/body/Content.astro";
 import { SITE_TITLE } from "@/consts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { collectTags } from "@/lib/tags";
 
 const allPosts = await getCollection("blog");
 
-// Build a map of tag -> post count, slugifying tag names for URLs
-const tagMap = new Map<string, { label: string; count: number }>();
-
-for (const post of allPosts) {
-  for (const tag of post.data.tags ?? []) {
-    if (!tag) {
-      continue;
-    }
-    const slug = tag.toLowerCase().replace(/\s+/g, "-");
-    const existing = tagMap.get(slug);
-    if (existing) {
-      existing.count++;
-    } else {
-      tagMap.set(slug, { label: tag, count: 1 });
-    }
-  }
-}
-
 // Sort alphabetically by label
-const tags = [...tagMap.entries()].toSorted((a, b) =>
-  a[1].label.localeCompare(b[1].label)
+const tags = collectTags(allPosts).toSorted((a, b) =>
+  a.label.localeCompare(b.label)
 );
 ---
 
@@ -44,7 +27,7 @@ const tags = [...tagMap.entries()].toSorted((a, b) =>
                     <p class="text-muted-foreground">No tags yet.</p>
                 ) : (
                     <div class="flex flex-wrap gap-3">
-                        {tags.map(([, { label, count }]) => (
+                        {tags.map(({ label, count }) => (
                             <Tag count={count} tag={label} />
                         ))}
                     </div>

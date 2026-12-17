@@ -4,31 +4,17 @@ import ArticleList from "@/components/blogs/ArticleList.astro";
 import Content from "@/components/body/Content.astro";
 import { SITE_TITLE } from "@/consts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { collectTags, hasTagSlug } from "@/lib/tags";
 
 export async function getStaticPaths() {
   const allPosts = await getCollection("blog");
 
   // Collect all unique tag slugs and their canonical labels
-  const tagMap = new Map<string, string>();
-  for (const post of allPosts) {
-    for (const tag of post.data.tags ?? []) {
-      if (!tag) {
-        continue;
-      }
-      const slug = tag.toLowerCase().replace(/\s+/g, "-");
-      if (!tagMap.has(slug)) {
-        tagMap.set(slug, tag);
-      }
-    }
-  }
+  const tags = collectTags(allPosts);
 
-  return [...tagMap.entries()].map(([slug, label]) => {
+  return tags.map(({ slug, label }) => {
     const filteredPosts = allPosts
-      .filter((post) =>
-        (post.data.tags ?? []).some(
-          (t) => t.toLowerCase().replace(/\s+/g, "-") === slug
-        )
-      )
+      .filter((post) => hasTagSlug(post.data.tags, slug))
       .toSorted((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
     return {
