@@ -16,6 +16,15 @@ id = "oxfmt"
 name = "oxfmt"
 entry = "bunx oxfmt"
 language = "system"
-types_or = ["css", "javascript", "json", "jsx", "markdown", "svelte", "ts", "tsx"]
+types_or = [
+  "css",
+  "javascript",
+  "json",
+  "jsx",
+  "markdown",
+  "svelte",
+  "ts",
+  "tsx",
+]
 exclude = '^(astro\.config\.mjs$|\.astro/|dist/|public/|src/content/|bun\.lock$)'
 stage_fixed = true
