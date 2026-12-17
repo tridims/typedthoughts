@@ -1,15 +1,16 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+@plugin "@tailwindcss/typography";
+
 /* my own color */
 @theme {
   --color-maindark: oklch(0.2404 0.0096 276.67);
   --color-mainlight: oklch(0.9446 0.0022 17.2);
+  --font-title: system-ui, sans-serif;
 }
 
 @custom-variant dark (&:is(.dark *));
-
-@config "../../tailwind.config.cjs";
 
 body {
   font-family: system-ui, sans-serif;
