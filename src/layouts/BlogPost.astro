@@ -222,13 +222,27 @@ const tocLinkClass =
       const SCROLL_OFFSET = 80;
       const SPY_OFFSET = 90;
 
+      type WindowWithScrollLock = Window & { __headerScrollLock?: boolean };
+
+      let tocController: AbortController | null = null;
+
+      function setHeaderScrollLock(locked: boolean) {
+        (window as WindowWithScrollLock).__headerScrollLock = locked;
+      }
+
+      function cleanupToc() {
+        tocController?.abort();
+        tocController = null;
+        setHeaderScrollLock(false);
+      }
+
       function setupToc() {
+        cleanupToc();
+
         const links = Array.from(
           document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]"),
         );
         if (links.length === 0) return;
-        if (links[0].dataset.tocBound === "true") return;
-        links[0].dataset.tocBound = "true";
 
         const toggle =
           document.querySelector<HTMLButtonElement>("[data-toc-toggle]");
@@ -240,9 +254,14 @@ const tocLinkClass =
           .filter((el): el is HTMLElement => el !== null);
         if (headings.length === 0) return;
 
+        const controller = new AbortController();
+        tocController = controller;
+        const { signal } = controller;
+
         let lockedId: string | null = null;
         let releaseTimer: number | undefined;
         let ticking = false;
+        let rafId: number | undefined;
 
         function markActive(id: string) {
           for (const link of links) {
@@ -269,23 +288,30 @@ const tocLinkClass =
         }
 
         function scheduleRelease() {
-          window.clearTimeout(releaseTimer);
+          if (releaseTimer !== undefined) {
+            window.clearTimeout(releaseTimer);
+          }
           releaseTimer = window.setTimeout(() => {
+            releaseTimer = undefined;
+            if (signal.aborted) return;
             lockedId = null;
-            (window as any).__headerScrollLock = false;
+            setHeaderScrollLock(false);
             markActive(currentId());
           }, 150);
         }
 
         function onScroll() {
+          if (signal.aborted) return;
           if (lockedId !== null) {
             scheduleRelease();
             return;
           }
           if (ticking) return;
           ticking = true;
-          requestAnimationFrame(() => {
+          rafId = requestAnimationFrame(() => {
+            rafId = undefined;
             ticking = false;
+            if (signal.aborted) return;
             markActive(currentId());
           });
         }
@@ -296,50 +322,76 @@ const tocLinkClass =
         }
 
         for (const link of links) {
-          link.addEventListener("click", (event) => {
-            const id = link.dataset.tocLink;
-            const target = id ? document.getElementById(id) : null;
-            if (!id || !target) return;
+          link.addEventListener(
+            "click",
+            (event) => {
+              const id = link.dataset.tocLink;
+              const target = id ? document.getElementById(id) : null;
+              if (!id || !target) return;
 
-            // Scroll the window only, so the list itself does not move.
-            event.preventDefault();
-            lockedId = id;
-            markActive(id);
-            closePanel();
+              // Scroll the window only, so the list itself does not move.
+              event.preventDefault();
+              lockedId = id;
+              markActive(id);
+              closePanel();
 
-            // Keep the header hidden while the page jumps.
-            const header = document.getElementById("site-header");
-            header?.classList.add("-translate-y-full");
-            (window as any).__headerScrollLock = true;
+              // Keep the header hidden while the page jumps.
+              const header = document.getElementById("site-header");
+              header?.classList.add("-translate-y-full");
+              setHeaderScrollLock(true);
 
-            const top =
-              target.getBoundingClientRect().top +
-              window.scrollY -
-              SCROLL_OFFSET;
-            window.scrollTo({ top, behavior: "smooth" });
-            history.replaceState(null, "", `#${id}`);
-            scheduleRelease();
-          });
+              const top =
+                target.getBoundingClientRect().top +
+                window.scrollY -
+                SCROLL_OFFSET;
+              window.scrollTo({ top, behavior: "smooth" });
+              history.replaceState(null, "", `#${id}`);
+              scheduleRelease();
+            },
+            { signal },
+          );
         }
 
-        toggle?.addEventListener("click", () => {
-          const open = panel?.classList.toggle("hidden") === false;
-          toggle.setAttribute("aria-expanded", String(open));
+        toggle?.addEventListener(
+          "click",
+          () => {
+            const open = panel?.classList.toggle("hidden") === false;
+            toggle.setAttribute("aria-expanded", String(open));
+          },
+          { signal },
+        );
+
+        document.addEventListener(
+          "click",
+          (event) => {
+            if (!panel || panel.classList.contains("hidden")) return;
+            const target = event.target as HTMLElement;
+            if (target.closest("[data-toc-panel], [data-toc-toggle]")) return;
+            closePanel();
+          },
+          { signal },
+        );
+
+        window.addEventListener("scroll", onScroll, { passive: true, signal });
+
+        signal.addEventListener("abort", () => {
+          if (releaseTimer !== undefined) {
+            window.clearTimeout(releaseTimer);
+            releaseTimer = undefined;
+          }
+          if (rafId !== undefined) {
+            cancelAnimationFrame(rafId);
+            rafId = undefined;
+          }
+          ticking = false;
         });
 
-        document.addEventListener("click", (event) => {
-          if (!panel || panel.classList.contains("hidden")) return;
-          const target = event.target as HTMLElement;
-          if (target.closest("[data-toc-panel], [data-toc-toggle]")) return;
-          closePanel();
-        });
-
-        window.addEventListener("scroll", onScroll, { passive: true });
         markActive(currentId());
       }
 
       setupToc();
       document.addEventListener("astro:page-load", setupToc);
+      document.addEventListener("astro:before-swap", cleanupToc);
     </script>
   </body>
 </html>
