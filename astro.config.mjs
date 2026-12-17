@@ -13,6 +13,7 @@ export default defineConfig({
         plugins: [tailwindcss()],
     },
     site: "https://dimastri.com",
+    trailingSlash: "always",
     integrations: [expressiveCode({
         themes: ['dracula', 'solarized-dark']
     }), mdx(), sitemap()],

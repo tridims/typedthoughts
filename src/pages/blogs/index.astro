@@ -1,0 +1,39 @@
+---
+import { getCollection } from "astro:content";
+import ArticleList from "@/components/blogs/ArticleList.astro";
+import Pagination from "@/components/blogs/Pagination.astro";
+import Content from "@/components/body/Content.astro";
+import { SITE_TITLE } from "@/consts";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const PAGE_SIZE = 3;
+
+const allPosts = (await getCollection("blog")).toSorted(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+const posts = allPosts.slice(0, PAGE_SIZE);
+const lastPage = Math.max(1, Math.ceil(allPosts.length / PAGE_SIZE));
+const nextUrl = lastPage > 1 ? "/blogs/2/" : undefined;
+const lastUrl = lastPage > 1 ? `/blogs/${lastPage}/` : undefined;
+---
+
+<BaseLayout
+  description="Blog posts listing"
+  mainClass="pt-14"
+  mainTransition="fade"
+  title={`${SITE_TITLE} - Blog Page 1`}
+>
+  <Content className="my-auto mt-6 flex flex-row">
+    <div class="w-full">
+      <h1 class="text-3xl font-bold mb-6">Blogs Page 1</h1>
+      <ArticleList posts={posts} />
+
+      <Pagination
+        currentPage={1}
+        lastPage={lastPage}
+        lastUrl={lastUrl}
+        nextUrl={nextUrl}
+      />
+    </div>
+  </Content>
+</BaseLayout>
