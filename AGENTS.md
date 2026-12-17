@@ -1,0 +1,3 @@
+- Mise is used for tooling.
+- Editing the content of the article is strictly prohibited unless it's specifically asked by the user!
+- Use ste-writing skills when you need to write some prose. No need when writing code.

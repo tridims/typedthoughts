@@ -32,7 +32,7 @@ categories: ["Category1", "Category2"]
 tags: ["Tag1", "Tag2"]
 description: "A full, informative sentence or two that summarizes the problem, solution, and context. This shows up in meta and post listings."
 shorts: |
-    > A punchy one-liner or hook that draws readers in. Think of it as the tweet-length pitch for the article.
+  > A punchy one-liner or hook that draws readers in. Think of it as the tweet-length pitch for the article.
 ---
 ```
 
@@ -66,4 +66,5 @@ Draft the full post from the topic given. Only ask if the topic is genuinely too
 ## After creating the file
 
 Tell the user the filename and full path, e.g.:
+
 > Created `src/content/blog/2026-07-08-my-new-blog-post.mdx`

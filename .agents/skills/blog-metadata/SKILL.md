@@ -17,22 +17,25 @@ When the user asks to generate metadata for a blog post, read the active or spec
 ## Field rules
 
 ### `description`
+
 - 1–3 sentences in third person.
 - Cover: what problem is being solved + the solution/approach + the context (tech stack, environment).
 - Should be informative enough to stand alone as a post summary (used in meta tags and post listings).
-- Example: *"When running Airflow on GKE, worker pod logs are lost when the pods are deleted. The standard log persistence feature in the Helm chart doesn't work out-of-the-box because it requires a shared volume (ReadWriteMany), which GKE's default storage doesn't provide. This article shows how to solve this by using the GCS Fuse CSI Driver to mount a Google Cloud Storage bucket as the shared volume for logs."*
+- Example: _"When running Airflow on GKE, worker pod logs are lost when the pods are deleted. The standard log persistence feature in the Helm chart doesn't work out-of-the-box because it requires a shared volume (ReadWriteMany), which GKE's default storage doesn't provide. This article shows how to solve this by using the GCS Fuse CSI Driver to mount a Google Cloud Storage bucket as the shared volume for logs."_
 
 ### `shorts`
+
 - A single sentence prefixed with `> `.
 - Must use YAML block scalar format with `|`.
 - This is the hook/teaser — engaging and punchy. Focus on the curiosity or value angle, not just a dry summary.
 - Example:
   ```yaml
   shorts: |
-      > This article explains how to configure persistent logging for Apache Airflow on GKE...
+    > This article explains how to configure persistent logging for Apache Airflow on GKE...
   ```
 
 ### `tags` and `categories`
+
 - Use the same values for both fields. Always keep them in sync.
 - 2–5 items. PascalCase or the canonical casing of the technology (e.g. `Go`, `GKE`, `OpenAPI`, `Kubernetes`).
 - Derived from: the main technology/tool, the domain/topic, and any important supporting tech mentioned.
@@ -51,7 +54,7 @@ categories: ["Tag1", "Tag2", "Tag3"]
 tags: ["Tag1", "Tag2", "Tag3"]
 description: "Full descriptive summary of the post in third person."
 shorts: |
-    > Punchy one-liner hook for the post.
+  > Punchy one-liner hook for the post.
 ---
 ```
 

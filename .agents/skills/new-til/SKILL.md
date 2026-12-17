@@ -74,4 +74,5 @@ If the user gives a topic or rough idea but not all details, infer what you can 
 ## After creating the file
 
 Tell the user the filename that was created and the full path, e.g.:
+
 > Created `src/content/til/2026-07-08-my-new-til.mdx`
