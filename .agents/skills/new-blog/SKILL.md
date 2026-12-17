@@ -20,14 +20,14 @@ Use today's date for `YYYY-MM-DD`. Derive the slug from the post title: lowercas
 ## Frontmatter
 
 Required fields: `title`, `description`, `shorts`, `pubDate`
-Optional fields: `author`, `updateDate`, `categories`, `tags`, `heroImage`, `externalPost`
+Optional fields: `author`, `updatedDate`, `categories`, `tags`, `heroImage`, `externalPost`
 
 ```yaml
 ---
 title: "Full descriptive title of the post"
 author: "Dimas Tri Mustakim"
 pubDate: "YYYY-MM-DD"
-updateDate: "YYYY-MM-DD"
+updatedDate: "YYYY-MM-DD"
 categories: ["Category1", "Category2"]
 tags: ["Tag1", "Tag2"]
 description: "A full, informative sentence or two that summarizes the problem, solution, and context. This shows up in meta and post listings."
@@ -41,7 +41,7 @@ shorts: |
 - `title`: Specific and descriptive. Can be a how-to ("How to Set Up X") or a topic statement ("Analyzing Web APIs: Turning Network Logs into OpenAPI Specs").
 - `description`: 1–3 sentences. Cover what problem is solved, how, and in what context. Written in third person.
 - `shorts`: A single sentence prefixed with `> `. This is the hook/teaser. Use the block scalar `|` format.
-- `pubDate` / `updateDate`: Use `YYYY-MM-DD` string format.
+- `pubDate` / `updatedDate`: Use `YYYY-MM-DD` string format.
 - `categories` and `tags`: Use the same values for both. 2–5 PascalCase technology/topic labels.
 - `author`: Always `"Dimas Tri Mustakim"` unless told otherwise.
 

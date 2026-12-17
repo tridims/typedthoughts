@@ -49,7 +49,7 @@ Update the frontmatter in the file directly. Do not output a separate code block
 title: "..."
 author: "Dimas Tri Mustakim"
 pubDate: "YYYY-MM-DD"
-updateDate: "YYYY-MM-DD"
+updatedDate: "YYYY-MM-DD"
 categories: ["Tag1", "Tag2", "Tag3"]
 tags: ["Tag1", "Tag2", "Tag3"]
 description: "Full descriptive summary of the post in third person."
